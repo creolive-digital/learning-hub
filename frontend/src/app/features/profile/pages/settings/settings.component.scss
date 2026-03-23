@@ -1,0 +1,6 @@
+@use '../../../../shared/styles/variables' as *;
+.section-title { display: flex; align-items: center; gap: $spacing-sm; font-size: $font-size-xl; font-weight: $font-weight-bold; margin-bottom: $spacing-lg; mat-icon { color: $color-primary; } }
+.settings-form { display: flex; flex-direction: column; gap: $spacing-md; max-width: 600px; }
+.form-row { display: flex; gap: $spacing-md; mat-form-field { flex: 1; } }
+.full-width { width: 100%; }
+button { align-self: flex-start; height: 48px; min-width: 160px; display: flex; align-items: center; justify-content: center; gap: $spacing-sm; }

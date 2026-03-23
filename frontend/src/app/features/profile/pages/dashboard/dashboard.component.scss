@@ -1,0 +1,48 @@
+@use '../../../../shared/styles/variables' as *;
+
+.dashboard-page { display: flex; flex-direction: column; gap: $spacing-xl; }
+
+.welcome-section {
+  display: flex; gap: $spacing-lg; align-items: center;
+  h1 { font-size: $font-size-2xl; font-weight: $font-weight-bold; }
+}
+
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: $color-bg-secondary; background-size: cover; background-position: center;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  mat-icon { font-size: 36px; width: 36px; height: 36px; color: $color-text-secondary; }
+}
+
+.role-badge {
+  display: inline-block; background: $color-primary-light; color: $color-primary;
+  font-size: 0.72rem; font-weight: $font-weight-bold; border-radius: 999px;
+  padding: 2px 12px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: $spacing-md;
+}
+
+.stat-card {
+  background: $color-surface; border: 1px solid $color-border; border-radius: $border-radius-lg;
+  padding: $spacing-lg; text-align: center; display: flex; flex-direction: column; align-items: center; gap: $spacing-sm;
+  mat-icon { font-size: 32px; width: 32px; height: 32px; color: $color-primary; }
+  .stat-value { font-size: $font-size-2xl; font-weight: $font-weight-bold; }
+  .stat-label { font-size: $font-size-sm; color: $color-text-secondary; }
+}
+
+.subscription-card {
+  display: flex; gap: $spacing-md; align-items: center; padding: $spacing-md $spacing-lg;
+  background: $color-primary-light; border: 1px solid $color-primary; border-radius: $border-radius-lg;
+  mat-icon { color: $color-primary; }
+  strong { display: block; }
+  .sub-status { font-size: $font-size-sm; color: $color-text-secondary; margin-left: $spacing-sm; }
+  .sub-expiry { font-size: $font-size-sm; color: $color-text-secondary; display: block; }
+  a { margin-left: auto; }
+}
+
+.quick-links {
+  display: flex; gap: $spacing-md; flex-wrap: wrap;
+  a { display: flex; align-items: center; gap: $spacing-sm; }
+}

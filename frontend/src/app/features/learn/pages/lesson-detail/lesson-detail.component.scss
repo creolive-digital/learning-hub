@@ -1,0 +1,113 @@
+@use '../../../../shared/styles/variables' as *;
+
+.page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xl;
+  flex-wrap: wrap;
+  a { color: $color-primary; text-decoration: none; &:hover { text-decoration: underline; } }
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+.lesson-header {
+  margin-bottom: $spacing-xl;
+  .lesson-badges { display: flex; gap: $spacing-sm; margin-bottom: $spacing-md; align-items: center; }
+  h1 { font-size: $font-size-3xl; font-weight: $font-weight-bold; margin-bottom: $spacing-sm; }
+}
+
+.lesson-summary {
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  margin-bottom: $spacing-md;
+}
+
+.lesson-meta {
+  display: flex;
+  gap: $spacing-lg;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  span { display: flex; align-items: center; gap: 4px; }
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+.completion-badge { color: #15803d !important; mat-icon { color: #15803d; } }
+.lang-badge {
+  font-size: 0.7rem; font-weight: $font-weight-bold;
+  background: $color-primary-light; color: $color-primary;
+  border-radius: 4px; padding: 2px 8px;
+}
+
+.paywall {
+  background: linear-gradient(135deg, $color-primary-light, #ede9fe);
+  border: 1px solid $color-primary;
+  border-radius: $border-radius-lg;
+  padding: $spacing-2xl;
+  text-align: center;
+  margin: $spacing-xl 0;
+}
+
+.paywall-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.paywall-icon {
+  font-size: 64px !important;
+  width: 64px !important;
+  height: 64px !important;
+  color: $color-primary;
+}
+
+.paywall-actions {
+  display: flex;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.lesson-content {
+  font-size: $font-size-base;
+  line-height: 1.8;
+  color: $color-text-primary;
+
+  :deep(h1, h2, h3, h4) { margin: $spacing-xl 0 $spacing-md; font-weight: $font-weight-bold; }
+  :deep(p) { margin-bottom: $spacing-md; }
+  :deep(pre) { background: $color-bg-secondary; border-radius: $border-radius-md; padding: $spacing-md; overflow-x: auto; }
+  :deep(code) { background: $color-bg-secondary; border-radius: 4px; padding: 2px 6px; font-size: 0.9em; }
+  :deep(img) { max-width: 100%; border-radius: $border-radius-md; }
+  :deep(blockquote) { border-left: 4px solid $color-primary; padding-left: $spacing-md; color: $color-text-secondary; }
+  :deep(ul, ol) { padding-left: $spacing-xl; margin-bottom: $spacing-md; }
+  :deep(li) { margin-bottom: $spacing-xs; }
+}
+
+.lesson-actions {
+  margin: $spacing-xl 0;
+  display: flex;
+  button { display: flex; align-items: center; gap: $spacing-sm; height: 48px; padding: 0 $spacing-xl; }
+}
+
+.lesson-nav {
+  margin-top: $spacing-xl;
+  border-top: 1px solid $color-border;
+  padding-top: $spacing-lg;
+  a { display: flex; align-items: center; gap: $spacing-sm; }
+}
+
+.error-state {
+  text-align: center;
+  padding: $spacing-2xl;
+  display: flex; flex-direction: column; align-items: center; gap: $spacing-md;
+  mat-icon { font-size: 64px; width: 64px; height: 64px; color: $color-text-secondary; }
+}

@@ -1,0 +1,93 @@
+@use '../../../../shared/styles/variables' as *;
+
+.page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-md;
+}
+
+.breadcrumb {
+  display: flex; align-items: center; gap: 4px; font-size: $font-size-sm;
+  color: $color-text-secondary; margin-bottom: $spacing-xl; flex-wrap: wrap;
+  a { color: $color-primary; text-decoration: none; &:hover { text-decoration: underline; } }
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+.cover-image {
+  border-radius: $border-radius-lg; overflow: hidden; margin-bottom: $spacing-xl;
+  img { width: 100%; max-height: 400px; object-fit: cover; }
+}
+
+.post-header { margin-bottom: $spacing-xl; }
+
+.post-tags {
+  display: flex; gap: $spacing-sm; flex-wrap: wrap; margin-bottom: $spacing-md;
+}
+
+.lang-badge {
+  font-size: 0.7rem; font-weight: $font-weight-bold;
+  background: $color-primary-light; color: $color-primary;
+  border-radius: 4px; padding: 2px 8px;
+}
+
+.tag {
+  font-size: 0.7rem; background: $color-bg-secondary; color: $color-text-secondary;
+  border-radius: 4px; padding: 2px 8px;
+}
+
+h1 { font-size: $font-size-3xl; font-weight: $font-weight-bold; margin-bottom: $spacing-lg; line-height: 1.3; }
+
+.post-meta {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: $spacing-md;
+  border-bottom: 1px solid $color-border; padding-bottom: $spacing-lg;
+}
+
+.author {
+  display: flex; gap: $spacing-md; align-items: center;
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%; background: $color-bg-secondary;
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center;
+    mat-icon { font-size: 24px; color: $color-text-secondary; }
+  }
+}
+
+.author-name { font-weight: $font-weight-semibold; }
+.author-bio { font-size: $font-size-sm; color: $color-text-secondary; }
+
+.post-stats {
+  display: flex; gap: $spacing-md; font-size: $font-size-sm; color: $color-text-secondary; flex-wrap: wrap;
+  span { display: flex; align-items: center; gap: 4px; }
+  mat-icon { font-size: 14px; width: 14px; height: 14px; }
+}
+
+.post-content {
+  font-size: $font-size-base; line-height: 1.8; color: $color-text-primary;
+  :deep(h1, h2, h3, h4) { margin: $spacing-xl 0 $spacing-md; font-weight: $font-weight-bold; }
+  :deep(p) { margin-bottom: $spacing-md; }
+  :deep(pre) { background: $color-bg-secondary; border-radius: $border-radius-md; padding: $spacing-md; overflow-x: auto; }
+  :deep(code) { background: $color-bg-secondary; border-radius: 4px; padding: 2px 6px; }
+  :deep(img) { max-width: 100%; border-radius: $border-radius-md; }
+  :deep(blockquote) { border-left: 4px solid $color-primary; padding-left: $spacing-md; color: $color-text-secondary; }
+  :deep(ul, ol) { padding-left: $spacing-xl; margin-bottom: $spacing-md; }
+  :deep(a) { color: $color-primary; }
+}
+
+.post-tag-list {
+  margin-top: $spacing-xl; padding-top: $spacing-lg; border-top: 1px solid $color-border;
+  display: flex; gap: $spacing-sm; flex-wrap: wrap; align-items: center;
+}
+
+.tag-label { font-weight: $font-weight-semibold; font-size: $font-size-sm; }
+.tag-chip {
+  font-size: 0.75rem; background: $color-bg-secondary; border: 1px solid $color-border;
+  border-radius: 999px; padding: 4px 12px; color: $color-text-secondary;
+}
+
+.post-nav { margin-top: $spacing-xl; a { display: flex; align-items: center; gap: $spacing-sm; } }
+
+.error-state {
+  text-align: center; padding: $spacing-2xl;
+  display: flex; flex-direction: column; align-items: center; gap: $spacing-md;
+  mat-icon { font-size: 64px; width: 64px; height: 64px; color: $color-text-secondary; }
+}

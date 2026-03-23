@@ -1,0 +1,149 @@
+{
+  "app": {
+    "name": "Creolive Digital",
+    "tagline": "Learn, Read, Explore"
+  },
+  "nav": {
+    "home": "Home",
+    "learn": "Learn",
+    "blog": "Blog",
+    "tools": "Tools",
+    "profile": "Profile",
+    "admin": "Admin",
+    "login": "Log In",
+    "register": "Sign Up",
+    "logout": "Log Out",
+    "pricing": "Pricing",
+    "switchLang": "Switch language"
+  },
+  "pricing": {
+    "title": "Pricing",
+    "freeForever": "Free Forever",
+    "premiumMonthly": "Premium Monthly",
+    "premiumYearly": "Premium Yearly",
+    "subscribeStripe": "Subscribe with Stripe",
+    "payHere": "Pay with PayHere (LKR)",
+    "alreadySubscribed": "Already Subscribed",
+    "getStartedFree": "Get Started Free"
+  },
+  "contributor": {
+    "apply": "Become a Contributor",
+    "dashboard": "Contributor Dashboard",
+    "newPost": "New Post"
+  },
+  "home": {
+    "title": "Creolive Digital",
+    "subtitle": "Learn, Read, Explore — in English and Sinhala",
+    "featuredTopics": "Featured Topics",
+    "latestPosts": "Latest Blog Posts",
+    "featuredTools": "Browser Tools"
+  },
+  "auth": {
+    "title": "Authentication",
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your account",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Log In",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join Creolive Digital today",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+      "logIn": "Log in"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email to receive reset instructions",
+      "email": "Email address",
+      "submit": "Send Reset Link",
+      "backToLogin": "Back to login"
+    }
+  },
+  "errors": {
+    "required": "This field is required",
+    "email": "Please enter a valid email address",
+    "minLength": "Minimum {{min}} characters required",
+    "passwordMismatch": "Passwords do not match",
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Page not found",
+    "unauthorized": "You must be logged in to view this page",
+    "forbidden": "You don't have permission to view this page"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "submit": "Submit",
+    "back": "Back",
+    "next": "Next",
+    "publish": "Publish",
+    "loading": "Loading..."
+  },
+  "learn": {
+    "topics": "Learning Topics",
+    "noTopics": "No topics available yet.",
+    "lessons": "Lessons",
+    "premium": "Premium",
+    "free": "Free",
+    "premiumRequired": "This lesson requires a Premium subscription.",
+    "upgradeToPremium": "Upgrade to Premium",
+    "markComplete": "Mark as Complete",
+    "completed": "Completed",
+    "progress": "Progress"
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Read More",
+    "by": "By",
+    "publishedOn": "Published on",
+    "noPost": "No posts available yet.",
+    "categories": "Categories",
+    "tags": "Tags"
+  },
+  "tools": {
+    "title": "Browser Tools",
+    "noTools": "No tools available yet.",
+    "launchTool": "Launch Tool"
+  },
+  "profile": {
+    "dashboard": "Dashboard",
+    "myProgress": "My Progress",
+    "readingHistory": "Reading History",
+    "settings": "Settings",
+    "subscription": "Subscription",
+    "mySubmissions": "My Submissions"
+  },
+  "subscription": {
+    "free": "Free",
+    "premium": "Premium",
+    "active": "Active",
+    "expired": "Expired",
+    "upgradeNow": "Upgrade Now",
+    "managePlan": "Manage Plan"
+  },
+  "badges": {
+    "new": "New",
+    "premium": "Premium",
+    "free": "Free",
+    "en": "EN",
+    "si": "SI"
+  },
+  "empty": {
+    "noResults": "No results found.",
+    "noPosts": "No posts yet.",
+    "noLessons": "No lessons available."
+  }
+}

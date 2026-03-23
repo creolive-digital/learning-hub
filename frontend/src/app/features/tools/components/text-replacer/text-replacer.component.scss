@@ -1,0 +1,36 @@
+@use '../../../../shared/styles/variables' as *;
+
+.tool-container {
+  background: $color-surface; border: 1px solid $color-border;
+  border-radius: $border-radius-lg; padding: $spacing-xl;
+}
+
+.tool-form { display: flex; flex-direction: column; gap: $spacing-lg; }
+.full-width { width: 100%; }
+
+.controls {
+  display: flex; gap: $spacing-md; align-items: center; flex-wrap: wrap;
+  mat-form-field { flex: 1; min-width: 200px; }
+  mat-icon { color: $color-text-secondary; }
+}
+
+.options { display: flex; gap: $spacing-lg; flex-wrap: wrap; }
+.actions { display: flex; gap: $spacing-md; }
+
+.output-section {
+  margin-top: $spacing-lg; border: 1px solid $color-border;
+  border-radius: $border-radius-md; overflow: hidden;
+}
+
+.output-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: $spacing-sm $spacing-md; background: $color-bg-secondary;
+  font-weight: $font-weight-semibold; font-size: $font-size-sm;
+}
+
+.replace-count { font-size: 0.75rem; color: #15803d; background: #f0fdf4; padding: 2px 8px; border-radius: 999px; }
+
+.output-text {
+  padding: $spacing-md; font-family: monospace; font-size: $font-size-sm;
+  white-space: pre-wrap; max-height: 300px; overflow-y: auto; background: $color-surface;
+}

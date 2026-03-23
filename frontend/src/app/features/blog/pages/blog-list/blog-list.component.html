@@ -1,0 +1,72 @@
+<div class="page-container">
+  <app-page-header title="Blog" subtitle="Articles, tutorials, and insights"></app-page-header>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="filter-group">
+      <span class="filter-label">Category:</span>
+      <button mat-stroked-button [class.active]="selectedCategory === ''" (click)="onCategoryChange('')">All</button>
+      <button mat-stroked-button *ngFor="let cat of categories"
+              [class.active]="selectedCategory === cat.slug"
+              (click)="onCategoryChange(cat.slug)">
+        {{ cat.name }} ({{ cat.postCount }})
+      </button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Language:</span>
+      <button mat-stroked-button [class.active]="selectedLanguage === ''" (click)="onLanguageChange('')">All</button>
+      <button mat-stroked-button [class.active]="selectedLanguage === 'EN'" (click)="onLanguageChange('EN')">English</button>
+      <button mat-stroked-button [class.active]="selectedLanguage === 'SI'" (click)="onLanguageChange('SI')">සිංහල</button>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading" class="posts-grid">
+    <app-empty-state *ngIf="posts.length === 0" icon="article" title="No posts found" subtitle="Check back later."></app-empty-state>
+
+    <mat-card *ngFor="let post of posts" class="post-card" [class.read]="post.isRead"
+              [routerLink]="['/blog', post.slug]" (click)="markRead(post)">
+      <div class="post-cover" *ngIf="post.coverImageUrl">
+        <img [src]="post.coverImageUrl" [alt]="post.title" loading="lazy" />
+      </div>
+      <mat-card-content class="post-content">
+        <div class="post-meta">
+          <span class="lang-badge">{{ post.language }}</span>
+          <span class="unread-dot" *ngIf="!post.isRead" matTooltip="Unread"></span>
+          <div class="post-tags">
+            <span class="tag" *ngFor="let cat of post.categories.slice(0,2)">{{ cat }}</span>
+          </div>
+        </div>
+        <h2 class="post-title">{{ post.title }}</h2>
+        <p class="post-excerpt">{{ post.excerpt }}</p>
+        <div class="post-footer">
+          <div class="author">
+            <div class="avatar" [style.backgroundImage]="post.author.avatarUrl ? 'url(' + post.author.avatarUrl + ')' : 'none'">
+              <mat-icon *ngIf="!post.author.avatarUrl">person</mat-icon>
+            </div>
+            <div>
+              <div class="author-name">{{ post.author.fullName }}</div>
+              <div class="post-date" *ngIf="post.publishedAt">{{ post.publishedAt | date:'mediumDate' }}</div>
+            </div>
+          </div>
+          <div class="post-stats">
+            <span><mat-icon inline>visibility</mat-icon> {{ post.viewCount }}</span>
+            <span><mat-icon inline>chat_bubble_outline</mat-icon> {{ post.commentCount }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="totalPages > 1" class="pagination">
+    <button mat-stroked-button [disabled]="currentPage === 1" (click)="currentPage = currentPage - 1; loadPosts()">
+      <mat-icon>chevron_left</mat-icon> Previous
+    </button>
+    <span>{{ currentPage }} / {{ totalPages }}</span>
+    <button mat-stroked-button [disabled]="currentPage === totalPages" (click)="currentPage = currentPage + 1; loadPosts()">
+      Next <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+</div>

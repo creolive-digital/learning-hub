@@ -1,0 +1,63 @@
+<div class="page-container">
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <h2>{{ error }}</h2>
+    <a mat-stroked-button routerLink="/blog">Back to Blog</a>
+  </div>
+
+  <article *ngIf="post && !isLoading">
+    <nav class="breadcrumb">
+      <a routerLink="/blog">Blog</a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>{{ post.title }}</span>
+    </nav>
+
+    <!-- Cover Image -->
+    <div class="cover-image" *ngIf="post.coverImageUrl">
+      <img [src]="post.coverImageUrl" [alt]="post.title" />
+    </div>
+
+    <!-- Post Header -->
+    <header class="post-header">
+      <div class="post-tags">
+        <span class="lang-badge">{{ post.language }}</span>
+        <span class="tag" *ngFor="let cat of post.categories">{{ cat }}</span>
+      </div>
+      <h1>{{ post.title }}</h1>
+      <div class="post-meta">
+        <div class="author">
+          <div class="avatar" [style.backgroundImage]="post.author.avatarUrl ? 'url(' + post.author.avatarUrl + ')' : 'none'">
+            <mat-icon *ngIf="!post.author.avatarUrl">person</mat-icon>
+          </div>
+          <div>
+            <div class="author-name">{{ post.author.fullName }}</div>
+            <div class="author-bio" *ngIf="post.author.bio">{{ post.author.bio }}</div>
+          </div>
+        </div>
+        <div class="post-stats">
+          <span *ngIf="post.publishedAt">{{ post.publishedAt | date:'longDate' }}</span>
+          <span><mat-icon inline>visibility</mat-icon> {{ post.viewCount }}</span>
+          <span><mat-icon inline>chat_bubble_outline</mat-icon> {{ post.commentCount }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Post Content -->
+    <div class="post-content" [innerHTML]="getContent()"></div>
+
+    <!-- Tags -->
+    <div class="post-tag-list" *ngIf="post.tags.length > 0">
+      <span class="tag-label">Tags:</span>
+      <span class="tag-chip" *ngFor="let tag of post.tags">{{ tag }}</span>
+    </div>
+
+    <!-- Back Button -->
+    <div class="post-nav">
+      <a mat-stroked-button routerLink="/blog">
+        <mat-icon>arrow_back</mat-icon> All Articles
+      </a>
+    </div>
+  </article>
+</div>

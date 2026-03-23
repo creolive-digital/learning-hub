@@ -1,0 +1,61 @@
+<div class="subscription-page">
+  <h2 class="section-title"><mat-icon>star</mat-icon> Subscription</h2>
+
+  <!-- Success banner -->
+  <div class="success-banner" *ngIf="justSubscribed">
+    <mat-icon>check_circle</mat-icon>
+    <span>Welcome to Premium! All lessons are now unlocked.</span>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading && subscription">
+    <div class="subscription-card" [class.premium]="isPremium">
+      <div class="plan-header">
+        <mat-icon class="plan-icon">{{ isPremium ? 'workspace_premium' : 'person' }}</mat-icon>
+        <div>
+          <h3>{{ subscription!.plan }} Plan</h3>
+          <span class="status-badge" [class.active]="subscription!.status === 'Active'">
+            {{ subscription!.status || 'Free' }}
+          </span>
+        </div>
+      </div>
+
+      <div *ngIf="isPremium" class="plan-details">
+        <div *ngIf="subscription!.expiresAt" class="detail-row">
+          <mat-icon>calendar_today</mat-icon>
+          <span>Expires: {{ subscription!.expiresAt | date:'longDate' }}</span>
+        </div>
+        <div *ngIf="subscription!.provider" class="detail-row">
+          <mat-icon>payment</mat-icon>
+          <span>Payment Provider: {{ subscription!.provider }}</span>
+        </div>
+        <div class="detail-row">
+          <mat-icon>check_circle</mat-icon>
+          <span>All premium lessons unlocked</span>
+        </div>
+      </div>
+
+      <div *ngIf="!isPremium" class="upgrade-prompt">
+        <div class="free-features">
+          <div class="feature-row">
+            <mat-icon>check</mat-icon><span>Access to all free lessons</span>
+          </div>
+          <div class="feature-row locked">
+            <mat-icon>lock</mat-icon><span>Premium lessons (locked)</span>
+          </div>
+        </div>
+        <p class="upgrade-text">Upgrade to Premium to access all lessons and exclusive content.</p>
+        <a mat-flat-button color="primary" routerLink="/pricing">Upgrade to Premium</a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !subscription">
+    <div class="no-sub-card">
+      <mat-icon>info</mat-icon>
+      <p>No subscription information available.</p>
+      <a mat-stroked-button routerLink="/pricing">View Pricing</a>
+    </div>
+  </div>
+</div>

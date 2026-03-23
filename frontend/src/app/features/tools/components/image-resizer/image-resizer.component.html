@@ -1,0 +1,65 @@
+<div class="tool-container">
+  <canvas #canvas style="display:none"></canvas>
+
+  <div class="upload-area" *ngIf="!originalImage" (click)="fileInputRef.nativeElement.click()">
+    <input #fileInput type="file" accept="image/*" style="display:none" (change)="onFileSelected($event)" />
+    <mat-icon>upload_file</mat-icon>
+    <p>Click to upload an image or drag & drop</p>
+    <span>PNG, JPG, WebP, GIF</span>
+  </div>
+
+  <div *ngIf="originalImage" class="resize-controls">
+    <div class="original-info">
+      <mat-icon>photo</mat-icon>
+      <span>Original: {{ originalWidth }} × {{ originalHeight }}px</span>
+    </div>
+
+    <div class="dimensions">
+      <mat-form-field appearance="outline">
+        <mat-label>Width (px)</mat-label>
+        <input matInput type="number" [(ngModel)]="targetWidth" (change)="onWidthChange()" min="1" />
+      </mat-form-field>
+      <button mat-icon-button [class.linked]="maintainAspectRatio" (click)="maintainAspectRatio = !maintainAspectRatio" [matTooltip]="maintainAspectRatio ? 'Unlink aspect ratio' : 'Link aspect ratio'">
+        <mat-icon>{{ maintainAspectRatio ? 'link' : 'link_off' }}</mat-icon>
+      </button>
+      <mat-form-field appearance="outline">
+        <mat-label>Height (px)</mat-label>
+        <input matInput type="number" [(ngModel)]="targetHeight" (change)="onHeightChange()" min="1" />
+      </mat-form-field>
+    </div>
+
+    <div class="quality-format">
+      <mat-form-field appearance="outline">
+        <mat-label>Format</mat-label>
+        <mat-select [(ngModel)]="outputFormat">
+          <mat-option value="image/jpeg">JPEG</mat-option>
+          <mat-option value="image/png">PNG</mat-option>
+          <mat-option value="image/webp">WebP</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="quality-slider">
+        <span>Quality: {{ quality }}%</span>
+        <input type="range" [(ngModel)]="quality" min="10" max="100" step="5" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-flat-button color="primary" (click)="resize()" [disabled]="isProcessing">
+        <mat-icon>photo_size_select_large</mat-icon> Resize
+      </button>
+      <button mat-stroked-button (click)="originalImage = null; outputUrl = null; fileInputRef.nativeElement.value = ''">
+        <mat-icon>refresh</mat-icon> New Image
+      </button>
+    </div>
+
+    <div *ngIf="outputUrl" class="output-section">
+      <div class="output-header">
+        <span>Result: {{ targetWidth }} × {{ targetHeight }}px (~{{ outputSize }}KB)</span>
+        <button mat-flat-button color="accent" (click)="download()">
+          <mat-icon>download</mat-icon> Download
+        </button>
+      </div>
+      <img [src]="outputUrl" alt="Resized" class="preview-img" />
+    </div>
+  </div>
+</div>

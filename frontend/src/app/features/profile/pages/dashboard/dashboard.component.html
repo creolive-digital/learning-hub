@@ -1,0 +1,51 @@
+<div class="dashboard-page">
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="dashboard && !isLoading">
+    <div class="welcome-section">
+      <div class="avatar" [style.backgroundImage]="dashboard.user.avatarUrl ? 'url(' + dashboard.user.avatarUrl + ')' : 'none'">
+        <mat-icon *ngIf="!dashboard.user.avatarUrl">person</mat-icon>
+      </div>
+      <div>
+        <h1>Welcome back, {{ dashboard.user.firstName }}!</h1>
+        <p class="role-badge">{{ dashboard.user.role }}</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <mat-icon>school</mat-icon>
+        <div class="stat-value">{{ dashboard.totalLessonsCompleted }}</div>
+        <div class="stat-label">Lessons Completed</div>
+      </div>
+      <div class="stat-card">
+        <mat-icon>article</mat-icon>
+        <div class="stat-value">{{ dashboard.totalBlogPostsRead }}</div>
+        <div class="stat-label">Articles Read</div>
+      </div>
+      <div class="stat-card">
+        <mat-icon>chat_bubble_outline</mat-icon>
+        <div class="stat-value">{{ dashboard.totalComments }}</div>
+        <div class="stat-label">Comments</div>
+      </div>
+    </div>
+
+    <div class="subscription-card" *ngIf="dashboard.subscription">
+      <mat-icon>star</mat-icon>
+      <div>
+        <strong>{{ dashboard.subscription.plan }} Plan</strong>
+        <span class="sub-status">{{ dashboard.subscription.status }}</span>
+        <span class="sub-expiry" *ngIf="dashboard.subscription.expiresAt">
+          Expires: {{ dashboard.subscription.expiresAt | date:'mediumDate' }}
+        </span>
+      </div>
+      <a mat-stroked-button routerLink="/profile/subscription">Manage</a>
+    </div>
+
+    <div class="quick-links">
+      <a mat-stroked-button routerLink="/profile/progress"><mat-icon>trending_up</mat-icon> Learning Progress</a>
+      <a mat-stroked-button routerLink="/profile/reading-history"><mat-icon>history</mat-icon> Reading History</a>
+      <a mat-stroked-button routerLink="/profile/settings"><mat-icon>settings</mat-icon> Settings</a>
+    </div>
+  </div>
+</div>

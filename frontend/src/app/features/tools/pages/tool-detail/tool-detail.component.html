@@ -1,0 +1,40 @@
+<div class="page-container">
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <h2>{{ error }}</h2>
+    <a mat-stroked-button routerLink="/tools">Back to Tools</a>
+  </div>
+
+  <div *ngIf="tool && !isLoading">
+    <nav class="breadcrumb">
+      <a routerLink="/tools">Tools</a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>{{ tool.name }}</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-icon">
+        <img *ngIf="tool.iconUrl" [src]="tool.iconUrl" [alt]="tool.name" />
+        <mat-icon *ngIf="!tool.iconUrl">build</mat-icon>
+      </div>
+      <div>
+        <h1>{{ tool.name }}</h1>
+        <p>{{ tool.description }}</p>
+      </div>
+    </div>
+
+    <!-- Built-in Angular tools -->
+    <app-text-replacer *ngIf="toolType === 'text-replacer'"></app-text-replacer>
+    <app-image-resizer *ngIf="toolType === 'image-resizer'"></app-image-resizer>
+    <app-mind-relaxing *ngIf="toolType === 'mind-relaxing'"></app-mind-relaxing>
+
+    <!-- HTML content tool (from CMS) -->
+    <div *ngIf="!toolType && tool.htmlContent" class="tool-html-content" [innerHTML]="getSafeHtml()"></div>
+    <div *ngIf="!toolType && !tool.htmlContent" class="no-content">
+      <mat-icon>construction</mat-icon>
+      <p>This tool is coming soon.</p>
+    </div>
+  </div>
+</div>

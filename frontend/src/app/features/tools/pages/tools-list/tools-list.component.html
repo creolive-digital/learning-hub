@@ -1,0 +1,23 @@
+<div class="page-container">
+  <app-page-header title="Browser Tools" subtitle="Free tools that run right in your browser — no downloads, no sign-up required."></app-page-header>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading" class="tools-grid">
+    <app-empty-state *ngIf="tools.length === 0" icon="build" title="No tools available" subtitle="Check back soon!"></app-empty-state>
+
+    <mat-card *ngFor="let tool of tools" class="tool-card" [routerLink]="['/tools', tool.slug]">
+      <mat-card-content class="tool-content">
+        <div class="tool-icon">
+          <img *ngIf="tool.iconUrl" [src]="tool.iconUrl" [alt]="tool.name" />
+          <mat-icon *ngIf="!tool.iconUrl">build</mat-icon>
+        </div>
+        <div class="tool-info">
+          <h2>{{ tool.name }}</h2>
+          <p>{{ tool.description }}</p>
+        </div>
+        <mat-icon class="arrow">arrow_forward</mat-icon>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+@use '../../../../shared/styles/variables' as *;
+
+.tool-container {
+  background: $color-surface; border: 1px solid $color-border;
+  border-radius: $border-radius-lg; padding: $spacing-xl;
+}
+
+.upload-area {
+  border: 2px dashed $color-border; border-radius: $border-radius-lg; padding: $spacing-2xl;
+  text-align: center; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: $spacing-sm;
+  mat-icon { font-size: 48px; width: 48px; height: 48px; color: $color-primary; }
+  p { font-size: $font-size-base; font-weight: $font-weight-semibold; }
+  span { font-size: $font-size-sm; color: $color-text-secondary; }
+  &:hover { border-color: $color-primary; background: $color-primary-light; }
+}
+
+.resize-controls { display: flex; flex-direction: column; gap: $spacing-lg; }
+
+.original-info {
+  display: flex; align-items: center; gap: $spacing-sm;
+  font-size: $font-size-sm; color: $color-text-secondary;
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+}
+
+.dimensions {
+  display: flex; gap: $spacing-md; align-items: center; flex-wrap: wrap;
+  mat-form-field { flex: 1; min-width: 150px; }
+  button.linked mat-icon { color: $color-primary; }
+}
+
+.quality-format {
+  display: flex; gap: $spacing-lg; flex-wrap: wrap; align-items: center;
+  mat-form-field { min-width: 120px; }
+}
+
+.quality-slider { display: flex; flex-direction: column; gap: 4px; font-size: $font-size-sm; input { width: 200px; } }
+
+.actions { display: flex; gap: $spacing-md; }
+
+.output-section {
+  border: 1px solid $color-border; border-radius: $border-radius-md; overflow: hidden;
+}
+
+.output-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: $spacing-sm $spacing-md; background: $color-bg-secondary;
+  font-size: $font-size-sm;
+}
+
+.preview-img { max-width: 100%; display: block; }

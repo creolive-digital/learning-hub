@@ -1,0 +1,66 @@
+# ── .NET / ASP.NET Core ──────────────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+*.sln.docstates
+TestResults/
+[Pp]ublish/
+*.pubxml
+*.pubxml.user
+*.publishsettings
+*.ncrunchproject
+
+# EF Core migrations — keep source, ignore snapshots compiled output
+# (keep Migrations/ folder in source control)
+
+# Secrets / environment config — NEVER commit these
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+*.pfx
+*.key
+secrets.json
+.env
+.env.*
+
+# ── Node / Angular ────────────────────────────────────────────────────────────
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log
+yarn-debug.log
+.pnpm-debug.log
+*.tgz
+
+# Angular cache
+.angular/cache/
+
+# ── IDE ────────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+
+# ── OS ─────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Docker ─────────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Logs ───────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Test / Coverage ────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Claude / AI tooling ────────────────────────────────────────────────────────
+.claude/

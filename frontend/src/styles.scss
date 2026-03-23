@@ -1,0 +1,41 @@
+// Creolive Digital — Global Styles Entry Point
+@use './app/shared/styles/variables' as *;
+@use './app/shared/styles/mixins' as *;
+@use './app/shared/styles/typography' as *;
+@use './app/shared/styles/reset' as *;
+
+// Angular Material theme
+@use './app/shared/styles/material-theme' as *;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: $font-body;
+  background-color: $grey-50;
+  color: $grey-900;
+}
+
+// Sinhala locale font switch
+:lang(si) {
+  font-family: $font-sinhala;
+  line-height: 1.8;
+}
+
+// Global focus visible styles
+*:focus-visible {
+  outline: 2px solid $blue-500;
+  outline-offset: 2px;
+}
+
+// Utility: visually hidden (accessibility)
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

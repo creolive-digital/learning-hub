@@ -1,0 +1,52 @@
+<div class="apply-page">
+  <div class="apply-container">
+    <div class="apply-header">
+      <mat-icon class="header-icon">edit_note</mat-icon>
+      <h1>Become a Contributor</h1>
+      <p>Share your knowledge with the Creolive Digital community. Tell us why you'd like to contribute.</p>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-card" *ngIf="submitted">
+      <mat-icon>check_circle</mat-icon>
+      <h2>Application Submitted!</h2>
+      <p>Thank you for applying. Our team will review your application and reach out within 3–5 business days.</p>
+      <a mat-flat-button color="primary" routerLink="/">Back to Home</a>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!submitted">
+      <div class="benefits-list">
+        <div class="benefit-item"><mat-icon>star</mat-icon><span>Publish articles to our community</span></div>
+        <div class="benefit-item"><mat-icon>people</mat-icon><span>Build your author profile</span></div>
+        <div class="benefit-item"><mat-icon>trending_up</mat-icon><span>Grow your audience</span></div>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Why do you want to contribute?</mat-label>
+        <textarea matInput formControlName="motivation" rows="8"
+                  placeholder="Tell us about your expertise, topics you'd like to write about, and what value you'd bring to our readers. (minimum 100 characters)">
+        </textarea>
+        <mat-hint align="end">{{ motivation.value?.length || 0 }} / 2000</mat-hint>
+        <mat-error *ngIf="motivation.hasError('required')">Motivation is required.</mat-error>
+        <mat-error *ngIf="motivation.hasError('minlength')">Please write at least 100 characters.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Sample Work URL (optional)</mat-label>
+        <input matInput formControlName="sampleWorkUrl" placeholder="https://your-blog.com/sample-post" />
+        <mat-icon matSuffix>link</mat-icon>
+        <mat-hint>Link to a previous article, blog post, or portfolio.</mat-hint>
+        <mat-error *ngIf="sampleWorkUrl.hasError('pattern')">Please enter a valid URL starting with http:// or https://</mat-error>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">
+          <mat-icon *ngIf="!isSubmitting">send</mat-icon>
+          <mat-icon *ngIf="isSubmitting">hourglass_empty</mat-icon>
+          {{ isSubmitting ? 'Submitting...' : 'Submit Application' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

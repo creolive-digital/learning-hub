@@ -1,0 +1,91 @@
+// Creolive Digital — Component-Level Design Tokens
+@use 'variables' as *;
+
+// ── Buttons ──────────────────────────────────────────────────────────────────
+$btn-primary-bg:          $blue-600;
+$btn-primary-hover-bg:    $blue-700;
+$btn-primary-text:        #ffffff;
+$btn-secondary-bg:        #ffffff;
+$btn-secondary-border:    $grey-300;
+$btn-secondary-text:      $grey-700;
+$btn-secondary-hover-bg:  $grey-50;
+$btn-danger-bg:           $red-500;
+$btn-danger-hover-bg:     $red-600;
+$btn-danger-text:         #ffffff;
+$btn-height-sm:           32px;
+$btn-height-md:           40px;
+$btn-height-lg:           48px;
+
+// ── Inputs ───────────────────────────────────────────────────────────────────
+$input-border:            $grey-300;
+$input-border-focus:      $blue-500;
+$input-border-error:      $red-500;
+$input-bg:                #ffffff;
+$input-bg-disabled:       $grey-100;
+$input-text:              $grey-900;
+$input-placeholder:       $grey-400;
+$input-radius:            $radius-md;
+$input-height:            40px;
+$input-padding-x:         $space-3;
+
+// ── Cards ────────────────────────────────────────────────────────────────────
+$card-bg:                 #ffffff;
+$card-border:             $grey-200;
+$card-radius:             $radius-lg;
+$card-shadow:             $shadow-sm;
+$card-shadow-hover:       $shadow-md;
+$card-padding:            $space-6;
+
+// ── Navigation ───────────────────────────────────────────────────────────────
+$nav-bg:                  #ffffff;
+$nav-border:              $grey-200;
+$nav-height:              64px;
+$nav-link-text:           $grey-700;
+$nav-link-hover-text:     $blue-600;
+$nav-link-active-text:    $blue-600;
+$nav-link-active-border:  $blue-600;
+
+// ── Badges ───────────────────────────────────────────────────────────────────
+$badge-premium-bg:        $lime-100;
+$badge-premium-text:      $lime-700;
+$badge-premium-border:    $lime-300;
+$badge-free-bg:           $blue-50;
+$badge-free-text:         $blue-600;
+$badge-free-border:       $blue-200;
+$badge-new-bg:            $red-50;
+$badge-new-text:          $red-600;
+$badge-new-border:        $red-200;
+
+// ── Tables ───────────────────────────────────────────────────────────────────
+$table-header-bg:         $grey-50;
+$table-header-text:       $grey-700;
+$table-row-hover-bg:      $blue-50;
+$table-border:            $grey-200;
+$table-stripe-bg:         $grey-50;
+
+// ── Alerts ───────────────────────────────────────────────────────────────────
+$alert-success-bg:        #F0FDF4;
+$alert-success-text:      #15803D;
+$alert-success-border:    #BBF7D0;
+$alert-error-bg:          #FFF0F0;
+$alert-error-text:        $red-600;
+$alert-error-border:      $red-200;
+$alert-warning-bg:        #FFFBEB;
+$alert-warning-text:      #B45309;
+$alert-warning-border:    #FDE68A;
+$alert-info-bg:           $blue-50;
+$alert-info-text:         $blue-600;
+$alert-info-border:       $blue-200;
+
+// ── Progress bars ────────────────────────────────────────────────────────────
+$progress-track-bg:       $grey-200;
+$progress-fill-bg:        $blue-600;
+$progress-height:         8px;
+$progress-radius:         $radius-full;
+
+// ── Modals ───────────────────────────────────────────────────────────────────
+$modal-overlay-bg:        rgba(15, 23, 42, 0.5);
+$modal-bg:                #ffffff;
+$modal-radius:            $radius-xl;
+$modal-shadow:            $shadow-xl;
+$modal-max-width:         560px;

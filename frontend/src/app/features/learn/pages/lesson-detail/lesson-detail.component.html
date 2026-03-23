@@ -1,0 +1,73 @@
+<div class="page-container">
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <h2>{{ error }}</h2>
+    <a mat-stroked-button routerLink="/learn">Back to Topics</a>
+  </div>
+
+  <div *ngIf="lesson && !isLoading">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a routerLink="/learn">Learn</a>
+      <mat-icon>chevron_right</mat-icon>
+      <a [routerLink]="['/learn', lesson.topic.slug]">{{ lesson.topic.title }}</a>
+      <mat-icon>chevron_right</mat-icon>
+      <span>{{ getTitle() }}</span>
+    </nav>
+
+    <!-- Lesson Header -->
+    <div class="lesson-header">
+      <div class="lesson-badges">
+        <app-badge *ngIf="lesson.isPremium" type="warning" label="Premium"></app-badge>
+        <span class="lang-badge">{{ lesson.language }}</span>
+      </div>
+      <h1>{{ getTitle() }}</h1>
+      <p class="lesson-summary" *ngIf="lesson.summary">{{ lesson.summary }}</p>
+      <div class="lesson-meta">
+        <span *ngIf="lesson.durationMinutes">
+          <mat-icon inline>schedule</mat-icon> {{ lesson.durationMinutes }} min read
+        </span>
+        <span class="completion-badge" *ngIf="lesson.isCompleted">
+          <mat-icon inline>check_circle</mat-icon> Completed
+        </span>
+      </div>
+    </div>
+
+    <!-- Premium Paywall -->
+    <div *ngIf="isPremiumGated" class="paywall">
+      <div class="paywall-content">
+        <mat-icon class="paywall-icon">lock</mat-icon>
+        <h2>Premium Content</h2>
+        <p>This lesson is available to Premium subscribers.</p>
+        <div class="paywall-actions">
+          <a mat-flat-button color="primary" routerLink="/pricing">Upgrade to Premium</a>
+          <a mat-stroked-button routerLink="/auth/login" *ngIf="!isLoggedIn">Log in</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson Content -->
+    <div *ngIf="!isPremiumGated" class="lesson-content" [innerHTML]="getContent()"></div>
+
+    <!-- Complete Button -->
+    <div *ngIf="!isPremiumGated && isLoggedIn" class="lesson-actions">
+      <button mat-flat-button
+              [color]="lesson.isCompleted ? 'accent' : 'primary'"
+              (click)="markComplete()"
+              [disabled]="isMarkingComplete">
+        <mat-spinner *ngIf="isMarkingComplete" diameter="20"></mat-spinner>
+        <mat-icon *ngIf="!isMarkingComplete">{{ lesson.isCompleted ? 'refresh' : 'check_circle' }}</mat-icon>
+        <span>{{ lesson.isCompleted ? 'Mark as Incomplete' : 'Mark as Complete' }}</span>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <div class="lesson-nav">
+      <a mat-stroked-button [routerLink]="['/learn', lesson.topic.slug]">
+        <mat-icon>arrow_back</mat-icon> Back to {{ lesson.topic.title }}
+      </a>
+    </div>
+  </div>
+</div>

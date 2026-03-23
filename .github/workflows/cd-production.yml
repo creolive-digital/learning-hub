@@ -1,0 +1,83 @@
+name: CD — Production
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "deploy" to confirm production deployment'
+        required: true
+
+jobs:
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    environment: production  # Requires manual approval via GitHub Environments
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      # ── Build API ──────────────────────────────────────────────────────────
+      - name: Build API
+        working-directory: backend
+        run: |
+          dotnet restore
+          dotnet publish -c Release -o ./publish
+
+      # ── Deploy API to staging slot ─────────────────────────────────────────
+      - name: Deploy API to staging slot
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: creolive-api
+          slot-name: staging
+          publish-profile: ${{ secrets.AZURE_API_PROD_STAGING_SLOT_PUBLISH_PROFILE }}
+          package: backend/publish
+
+      # ── Build frontend ─────────────────────────────────────────────────────
+      - name: Build Angular (production)
+        working-directory: frontend
+        run: |
+          npm ci
+          npx ng build --configuration=production
+
+      # ── Smoke test staging slot ────────────────────────────────────────────
+      - name: Smoke test staging slot
+        run: curl -f https://creolive-api-staging.azurewebsites.net/health || exit 1
+
+      # ── Swap slots ────────────────────────────────────────────────────────
+      - name: Swap API slots (staging → production)
+        uses: azure/CLI@v2
+        with:
+          azcliversion: 'latest'
+          inlineScript: |
+            az webapp deployment slot swap \
+              --resource-group creolive-rg-prod \
+              --name creolive-api \
+              --slot staging \
+              --target-slot production
+
+      # ── Deploy frontend ────────────────────────────────────────────────────
+      - name: Deploy Angular to production SWA
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_PROD_TOKEN }}
+          action: upload
+          app_location: frontend/dist/creolive-digital/browser
+          skip_app_build: true
+
+      # ── Final smoke test ───────────────────────────────────────────────────
+      - name: Production smoke test
+        run: |
+          curl -f https://creolive.digital || exit 1
+          curl -f https://api.creolive.digital/health || exit 1

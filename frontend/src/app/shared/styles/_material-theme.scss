@@ -1,0 +1,79 @@
+// Creolive Digital — Angular Material 21 Theme
+// Uses the M3-based mat.define-theme() API (Angular Material 18+)
+@use '@angular/material' as mat;
+
+// ── Define theme using new API ────────────────────────────────────────────────
+$creolive-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$blue-palette,
+  ),
+  typography: (
+    plain-family: 'Inter, system-ui, sans-serif',
+    brand-family: 'Inter, system-ui, sans-serif',
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+// ── Emit theme styles ─────────────────────────────────────────────────────────
+html {
+  @include mat.all-component-themes($creolive-theme);
+
+  // Brand color overrides via M3 CSS custom properties
+  --mat-sys-primary:                 #1F3FA0;
+  --mat-sys-on-primary:              #ffffff;
+  --mat-sys-primary-container:       #D9E2FF;
+  --mat-sys-on-primary-container:    #091447;
+  --mat-sys-secondary:               #475569;
+  --mat-sys-on-secondary:            #ffffff;
+  --mat-sys-secondary-container:     #E2E8F0;
+  --mat-sys-on-secondary-container:  #1E293B;
+  --mat-sys-tertiary:                #8DC63F;
+  --mat-sys-on-tertiary:             #ffffff;
+  --mat-sys-error:                   #E31E24;
+  --mat-sys-on-error:                #ffffff;
+  --mat-sys-error-container:         #FFD6D6;
+  --mat-sys-on-error-container:      #750712;
+  --mat-sys-surface:                 #ffffff;
+  --mat-sys-on-surface:              #0F172A;
+  --mat-sys-surface-variant:         #F1F4F8;
+  --mat-sys-on-surface-variant:      #334155;
+  --mat-sys-outline:                 #CBD5E1;
+  --mat-sys-outline-variant:         #E2E8F0;
+  --mat-sys-background:              #F8FAFC;
+  --mat-sys-on-background:           #0F172A;
+}
+
+// ── Material component overrides ──────────────────────────────────────────────
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-flat-button {
+  border-radius: 8px !important;
+  font-weight: 600;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: 8px !important;
+}
+
+.mat-mdc-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px 0 rgba(21, 46, 128, 0.06) !important;
+}
+
+// ── Toast variants ────────────────────────────────────────────────────────────
+.snackbar-success .mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #15803D;
+  --mat-snack-bar-button-color: #BBF7D0;
+}
+
+.snackbar-error .mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #C21020;
+  --mat-snack-bar-button-color: #FFD6D6;
+}

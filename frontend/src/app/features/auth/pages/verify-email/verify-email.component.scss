@@ -1,0 +1,47 @@
+@use '../../../../shared/styles/variables' as *;
+
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-secondary;
+  padding: $spacing-lg;
+}
+
+.auth-card {
+  background: $color-surface;
+  border-radius: $border-radius-lg;
+  padding: $spacing-2xl $spacing-xl;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+.auth-logo { margin-bottom: $spacing-lg; }
+
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
+
+  h2 { font-size: $font-size-xl; font-weight: $font-weight-bold; }
+  p { color: $color-text-secondary; line-height: 1.6; }
+  .hint { font-size: $font-size-sm; }
+}
+
+.state-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-primary-light;
+
+  mat-icon { font-size: 32px; width: 32px; height: 32px; color: $color-primary; }
+
+  &.success-icon { background: #f0fdf4; mat-icon { color: #15803d; } }
+  &.error-icon { background: #fef2f2; mat-icon { color: #dc2626; } }
+}

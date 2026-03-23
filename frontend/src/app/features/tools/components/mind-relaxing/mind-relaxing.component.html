@@ -1,0 +1,37 @@
+<div class="relaxing-container">
+  <div class="intro" *ngIf="!isRunning">
+    <div class="intro-icon">🌿</div>
+    <h2>4-7-8 Breathing Exercise</h2>
+    <p>A guided breathing exercise to reduce anxiety and help you relax. Follow the prompts to breathe in sync.</p>
+    <div class="breath-guide">
+      <div class="guide-item" *ngFor="let p of phases">
+        <span class="phase-dot" [style.background]="p.color"></span>
+        <span>{{ p.label }}: {{ p.duration }}s</span>
+      </div>
+    </div>
+    <button mat-flat-button color="primary" class="start-btn" (click)="startSession()">
+      <mat-icon>self_improvement</mat-icon> Begin Session
+    </button>
+  </div>
+
+  <div class="session" *ngIf="isRunning">
+    <div class="session-timer">Session: {{ sessionTime }}</div>
+
+    <div class="breath-circle" [class]="phase">
+      <div class="circle-outer">
+        <div class="circle-inner">
+          <div class="phase-label">{{ phaseLabel }}</div>
+          <div class="countdown">{{ countdown }}</div>
+        </div>
+      </div>
+      <svg class="progress-ring" viewBox="0 0 120 120">
+        <circle class="track" cx="60" cy="60" r="54" />
+        <circle class="fill" cx="60" cy="60" r="54" [style.stroke-dashoffset]="339 - (339 * progress / 100)" />
+      </svg>
+    </div>
+
+    <button mat-stroked-button color="warn" (click)="stopSession()" class="stop-btn">
+      <mat-icon>stop</mat-icon> Stop
+    </button>
+  </div>
+</div>

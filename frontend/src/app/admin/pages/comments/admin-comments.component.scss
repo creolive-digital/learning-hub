@@ -1,0 +1,8 @@
+@use '../../../shared/styles/variables' as *;
+.admin-page { padding: $spacing-xl; }
+.page-title { font-size: $font-size-2xl; font-weight: $font-weight-bold; margin-bottom: $spacing-xl; }
+.table-wrap { border-radius: $border-radius-lg; overflow: hidden; }
+table { width: 100%; }
+th { background: $color-bg-secondary; font-weight: $font-weight-bold; }
+.content-cell { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actions-cell { white-space: nowrap; }

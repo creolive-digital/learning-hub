@@ -1,0 +1,8 @@
+@use '../../../../shared/styles/variables' as *;
+.section-title { display: flex; align-items: center; gap: $spacing-sm; font-size: $font-size-xl; font-weight: $font-weight-bold; margin-bottom: $spacing-lg; mat-icon { color: $color-primary; } }
+.progress-list { display: flex; flex-direction: column; gap: $spacing-lg; }
+.progress-item { display: flex; flex-direction: column; gap: $spacing-xs; }
+.topic-info { display: flex; justify-content: space-between; align-items: center; }
+.topic-link { font-weight: $font-weight-semibold; color: $color-primary; text-decoration: none; &:hover { text-decoration: underline; } }
+.progress-fraction { font-size: $font-size-sm; color: $color-text-secondary; }
+.progress-pct { font-size: $font-size-sm; color: $color-text-secondary; text-align: right; }

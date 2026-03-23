@@ -1,0 +1,91 @@
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar__container">
+    <!-- Logo -->
+    <a routerLink="/" class="navbar__logo" aria-label="Creolive Digital - Home">
+      <span class="navbar__logo-text">
+        <span class="navbar__logo-creolive">CREOLIVE</span>
+        <span class="navbar__logo-digital">DIGITAL</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="navbar__links" role="list">
+      <li><a routerLink="/learn" routerLinkActive="navbar__link--active" class="navbar__link">{{ 'nav.learn' | translate }}</a></li>
+      <li><a routerLink="/blog"  routerLinkActive="navbar__link--active" class="navbar__link">{{ 'nav.blog' | translate }}</a></li>
+      <li><a routerLink="/tools" routerLinkActive="navbar__link--active" class="navbar__link">{{ 'nav.tools' | translate }}</a></li>
+      <li><a routerLink="/pricing" routerLinkActive="navbar__link--active" class="navbar__link">{{ 'nav.pricing' | translate }}</a></li>
+    </ul>
+
+    <!-- Right actions -->
+    <div class="navbar__actions">
+      <!-- Language toggle -->
+      <div class="navbar__lang" role="group" [attr.aria-label]="'nav.switchLang' | translate">
+        <button
+          class="navbar__lang-btn"
+          [class.navbar__lang-btn--active]="currentLang === 'en'"
+          (click)="switchLanguage('en')"
+          [attr.aria-pressed]="currentLang === 'en'"
+          aria-label="Switch to English">
+          EN
+        </button>
+        <span class="navbar__lang-sep" aria-hidden="true">|</span>
+        <button
+          class="navbar__lang-btn"
+          [class.navbar__lang-btn--active]="currentLang === 'si'"
+          (click)="switchLanguage('si')"
+          [attr.aria-pressed]="currentLang === 'si'"
+          aria-label="Switch to Sinhala">
+          SI
+        </button>
+      </div>
+
+      <!-- Auth links: shown when NOT logged in -->
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/auth/login" class="navbar__btn navbar__btn--outline">
+          {{ 'nav.login' | translate }}
+        </a>
+        <a routerLink="/auth/register" class="navbar__btn navbar__btn--primary">
+          {{ 'nav.register' | translate }}
+        </a>
+      </ng-container>
+
+      <!-- User menu: shown when logged in -->
+      <ng-container *ngIf="isLoggedIn">
+        <a routerLink="/profile" class="navbar__btn navbar__btn--outline navbar__profile-link">
+          <mat-icon>person</mat-icon>
+          <span class="navbar__username">{{ userDisplayName }}</span>
+        </a>
+        <button class="navbar__btn navbar__btn--ghost" (click)="logout()" aria-label="Logout">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </ng-container>
+
+      <!-- Mobile hamburger -->
+      <button
+        class="navbar__hamburger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-label="Toggle navigation menu">
+        <mat-icon>{{ isMenuOpen ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="navbar__mobile-menu" [class.navbar__mobile-menu--open]="isMenuOpen" role="dialog" [attr.aria-hidden]="!isMenuOpen">
+    <ul role="list">
+      <li><a routerLink="/learn" (click)="toggleMenu()" class="navbar__link">{{ 'nav.learn' | translate }}</a></li>
+      <li><a routerLink="/blog"  (click)="toggleMenu()" class="navbar__link">{{ 'nav.blog' | translate }}</a></li>
+      <li><a routerLink="/tools" (click)="toggleMenu()" class="navbar__link">{{ 'nav.tools' | translate }}</a></li>
+      <li><a routerLink="/pricing" (click)="toggleMenu()" class="navbar__link">{{ 'nav.pricing' | translate }}</a></li>
+      <ng-container *ngIf="!isLoggedIn">
+        <li><a routerLink="/auth/login" (click)="toggleMenu()">{{ 'nav.login' | translate }}</a></li>
+        <li><a routerLink="/auth/register" (click)="toggleMenu()">{{ 'nav.register' | translate }}</a></li>
+      </ng-container>
+      <ng-container *ngIf="isLoggedIn">
+        <li><a routerLink="/profile" (click)="toggleMenu()">{{ 'nav.profile' | translate }}</a></li>
+        <li><button (click)="logout()">{{ 'nav.logout' | translate }}</button></li>
+      </ng-container>
+    </ul>
+  </div>
+</nav>

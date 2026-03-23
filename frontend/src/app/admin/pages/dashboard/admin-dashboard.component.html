@@ -1,0 +1,46 @@
+<div class="admin-page">
+  <h1 class="page-title">Admin Dashboard</h1>
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+  <div *ngIf="stats && !isLoading" class="stats-grid">
+    <div class="stat-card" routerLink="/admin/users">
+      <mat-icon>people</mat-icon>
+      <div class="stat-value">{{ stats.totalUsers }}</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card" routerLink="/admin/topics">
+      <mat-icon>school</mat-icon>
+      <div class="stat-value">{{ stats.totalTopics }}</div>
+      <div class="stat-label">Topics</div>
+    </div>
+    <div class="stat-card" routerLink="/admin/lessons">
+      <mat-icon>play_circle_outline</mat-icon>
+      <div class="stat-value">{{ stats.totalLessons }}</div>
+      <div class="stat-label">Lessons</div>
+    </div>
+    <div class="stat-card" routerLink="/admin/blog">
+      <mat-icon>article</mat-icon>
+      <div class="stat-value">{{ stats.totalBlogPosts }}</div>
+      <div class="stat-label">Blog Posts</div>
+    </div>
+    <div class="stat-card alert" routerLink="/admin/blog">
+      <mat-icon>rate_review</mat-icon>
+      <div class="stat-value">{{ stats.totalPendingPosts }}</div>
+      <div class="stat-label">Pending Review</div>
+    </div>
+    <div class="stat-card alert" routerLink="/admin/comments">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      <div class="stat-value">{{ stats.totalPendingComments }}</div>
+      <div class="stat-label">Pending Comments</div>
+    </div>
+    <div class="stat-card" routerLink="/admin/tools">
+      <mat-icon>build</mat-icon>
+      <div class="stat-value">{{ stats.totalTools }}</div>
+      <div class="stat-label">Tools</div>
+    </div>
+    <div class="stat-card success">
+      <mat-icon>star</mat-icon>
+      <div class="stat-value">{{ stats.totalActiveSubscriptions }}</div>
+      <div class="stat-label">Active Subscriptions</div>
+    </div>
+  </div>
+</div>

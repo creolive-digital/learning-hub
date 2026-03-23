@@ -1,0 +1,15 @@
+@use '../../../shared/styles/variables' as *;
+.admin-page { padding: $spacing-xl; }
+.page-title { font-size: $font-size-2xl; font-weight: $font-weight-bold; margin-bottom: $spacing-xl; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: $spacing-md; }
+.stat-card {
+  background: $color-surface; border: 1px solid $color-border; border-radius: $border-radius-lg;
+  padding: $spacing-lg; text-align: center; cursor: pointer; transition: all 0.2s;
+  display: flex; flex-direction: column; align-items: center; gap: $spacing-sm;
+  &:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  mat-icon { font-size: 32px; width: 32px; height: 32px; color: $color-primary; }
+  &.alert mat-icon { color: #d97706; }
+  &.success mat-icon { color: #15803d; }
+  .stat-value { font-size: $font-size-2xl; font-weight: $font-weight-bold; }
+  .stat-label { font-size: $font-size-sm; color: $color-text-secondary; }
+}

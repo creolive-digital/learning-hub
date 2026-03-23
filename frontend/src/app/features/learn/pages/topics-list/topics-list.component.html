@@ -1,0 +1,63 @@
+<div class="page-container">
+  <app-page-header
+    [title]="'learn.title' | translate"
+    [subtitle]="'learn.subtitle' | translate">
+  </app-page-header>
+
+  <!-- Language Filter -->
+  <div class="filter-bar">
+    <button mat-stroked-button [class.active]="selectedLanguage === ''" (click)="selectedLanguage = ''; loadTopics()">
+      All
+    </button>
+    <button mat-stroked-button [class.active]="selectedLanguage === 'EN'" (click)="selectedLanguage = 'EN'; loadTopics()">
+      English
+    </button>
+    <button mat-stroked-button [class.active]="selectedLanguage === 'SI'" (click)="selectedLanguage = 'SI'; loadTopics()">
+      සිංහල
+    </button>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !error" class="topics-grid">
+    <app-empty-state
+      *ngIf="topics.length === 0"
+      icon="school"
+      title="No topics found"
+      subtitle="Check back later for new content.">
+    </app-empty-state>
+
+    <mat-card *ngFor="let topic of topics" class="topic-card" [routerLink]="['/learn', topic.slug]">
+      <div class="topic-cover" [style.backgroundImage]="topic.coverImageUrl ? 'url(' + topic.coverImageUrl + ')' : 'none'">
+        <div class="topic-cover-placeholder" *ngIf="!topic.coverImageUrl">
+          <mat-icon>school</mat-icon>
+        </div>
+      </div>
+      <mat-card-content class="topic-content">
+        <h2 class="topic-title">{{ getTitle(topic) }}</h2>
+        <p class="topic-description">{{ getDescription(topic) }}</p>
+        <div class="topic-meta">
+          <span class="lesson-count">
+            <mat-icon inline>play_circle_outline</mat-icon>
+            {{ topic.lessonCount }} lessons
+          </span>
+          <span class="lang-badge">{{ topic.language }}</span>
+        </div>
+        <mat-progress-bar
+          *ngIf="topic.completedLessons > 0"
+          mode="determinate"
+          [value]="(topic.completedLessons / topic.lessonCount) * 100"
+          class="progress-bar">
+        </mat-progress-bar>
+        <span *ngIf="topic.completedLessons > 0" class="progress-text">
+          {{ topic.completedLessons }} / {{ topic.lessonCount }} completed
+        </span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

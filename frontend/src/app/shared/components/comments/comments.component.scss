@@ -1,0 +1,93 @@
+@use '../../../shared/styles/variables' as *;
+
+.comments-section {
+  margin-top: $spacing-2xl;
+  border-top: 2px solid $color-border;
+  padding-top: $spacing-xl;
+}
+
+.comments-title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-lg;
+  mat-icon { color: $color-primary; }
+}
+
+.comment-form-wrap {
+  margin-bottom: $spacing-xl;
+  form { display: flex; flex-direction: column; gap: $spacing-sm; }
+  button { align-self: flex-start; }
+}
+
+.login-prompt {
+  padding: $spacing-md;
+  background: $color-bg-secondary;
+  border-radius: $border-radius-md;
+  margin-bottom: $spacing-xl;
+  font-size: $font-size-sm;
+  a { color: $color-primary; }
+}
+
+.full-width { width: 100%; }
+
+.comments-list { display: flex; flex-direction: column; gap: $spacing-lg; }
+
+.comment-item {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mat-icon { color: $color-text-secondary; }
+  &.small { width: 32px; height: 32px; }
+}
+
+.comment-body { flex: 1; min-width: 0; }
+
+.comment-header {
+  display: flex; gap: $spacing-sm; align-items: center; margin-bottom: 4px; flex-wrap: wrap;
+}
+
+.comment-author { font-weight: $font-weight-semibold; font-size: $font-size-sm; }
+.comment-date { font-size: 0.75rem; color: $color-text-secondary; }
+.edited-badge { font-size: 0.72rem; color: $color-text-secondary; font-style: italic; }
+
+.comment-content {
+  font-size: $font-size-sm; line-height: 1.6; color: $color-text-primary; margin-bottom: $spacing-xs;
+}
+
+.reply-btn { font-size: $font-size-sm; color: $color-text-secondary; }
+
+.reply-form {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: $color-bg-secondary;
+  border-radius: $border-radius-md;
+  form { display: flex; flex-direction: column; gap: $spacing-sm; }
+}
+
+.reply-actions { display: flex; gap: $spacing-sm; }
+
+.replies-list {
+  margin-top: $spacing-md;
+  padding-left: $spacing-md;
+  border-left: 2px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.reply-item { display: flex; gap: $spacing-sm; }

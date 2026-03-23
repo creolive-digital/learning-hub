@@ -1,0 +1,17 @@
+<div>
+  <h2 class="section-title"><mat-icon>history</mat-icon> Reading History</h2>
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+  <app-empty-state *ngIf="!isLoading && history.length === 0" icon="article" title="No reading history" subtitle="Read some articles to see them here."></app-empty-state>
+  <div *ngIf="!isLoading" class="history-list">
+    <div *ngFor="let post of history" class="history-item" [routerLink]="['/blog', post.slug]">
+      <div class="post-cover" *ngIf="post.coverImageUrl">
+        <img [src]="post.coverImageUrl" [alt]="post.title" />
+      </div>
+      <div class="post-info">
+        <h3>{{ post.title }}</h3>
+        <p *ngIf="post.excerpt">{{ post.excerpt }}</p>
+        <span class="post-date" *ngIf="post.publishedAt">{{ post.publishedAt | date:'mediumDate' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+@use '../../../../shared/styles/variables' as *;
+
+.page-container { max-width: 900px; margin: 0 auto; padding: $spacing-xl $spacing-md; }
+
+.breadcrumb {
+  display: flex; align-items: center; gap: 4px; font-size: $font-size-sm;
+  color: $color-text-secondary; margin-bottom: $spacing-xl;
+  a { color: $color-primary; text-decoration: none; }
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+.tool-header {
+  display: flex; gap: $spacing-lg; align-items: flex-start; margin-bottom: $spacing-2xl;
+  h1 { font-size: $font-size-2xl; font-weight: $font-weight-bold; margin-bottom: $spacing-xs; }
+  p { color: $color-text-secondary; }
+}
+
+.tool-icon {
+  width: 64px; height: 64px; border-radius: $border-radius-lg; flex-shrink: 0;
+  background: $color-primary-light; display: flex; align-items: center; justify-content: center;
+  img { width: 40px; height: 40px; }
+  mat-icon { font-size: 32px; width: 32px; height: 32px; color: $color-primary; }
+}
+
+.tool-html-content {
+  background: $color-surface; border: 1px solid $color-border; border-radius: $border-radius-lg; padding: $spacing-xl;
+}
+
+.no-content {
+  text-align: center; padding: $spacing-2xl; color: $color-text-secondary;
+  mat-icon { font-size: 64px; width: 64px; height: 64px; margin-bottom: $spacing-md; }
+}
+
+.error-state {
+  text-align: center; padding: $spacing-2xl;
+  display: flex; flex-direction: column; align-items: center; gap: $spacing-md;
+  mat-icon { font-size: 64px; width: 64px; height: 64px; color: $color-text-secondary; }
+}

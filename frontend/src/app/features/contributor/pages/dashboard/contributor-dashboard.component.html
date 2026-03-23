@@ -1,0 +1,54 @@
+<div class="contributor-dashboard">
+  <div class="dash-header">
+    <h1><mat-icon>edit_note</mat-icon> Contributor Dashboard</h1>
+    <a mat-flat-button color="primary" routerLink="/blog/new">
+      <mat-icon>add</mat-icon> New Post
+    </a>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading">
+    <mat-table [dataSource]="posts" class="posts-table" *ngIf="posts.length > 0">
+      <ng-container matColumnDef="title">
+        <mat-header-cell *matHeaderCellDef>Title</mat-header-cell>
+        <mat-cell *matCellDef="let p">
+          <a [routerLink]="['/blog', p.slug]" class="post-link">{{ p.title }}</a>
+          <span class="feedback-note" *ngIf="p.reviewerFeedback">
+            <mat-icon>feedback</mat-icon> {{ p.reviewerFeedback }}
+          </span>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+        <mat-cell *matCellDef="let p">
+          <span class="status-chip status-{{ p.status | lowercase }}">{{ p.status }}</span>
+        </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="publishedAt">
+        <mat-header-cell *matHeaderCellDef>Published</mat-header-cell>
+        <mat-cell *matCellDef="let p">{{ p.publishedAt ? (p.publishedAt | date:'mediumDate') : '—' }}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="viewCount">
+        <mat-header-cell *matHeaderCellDef>Views</mat-header-cell>
+        <mat-cell *matCellDef="let p">{{ p.viewCount }}</mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
+        <mat-cell *matCellDef="let p">
+          <a mat-icon-button [routerLink]="['/blog/edit', p.id]" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </a>
+        </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+
+    <app-empty-state *ngIf="posts.length === 0"
+      icon="article"
+      title="No posts yet"
+      subtitle="Create your first post to get started.">
+    </app-empty-state>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="auth-layout">
+  <div class="auth-card mat-elevation-z4">
+    <div class="auth-logo">
+      <a routerLink="/"><img src="/assets/images/logo.svg" alt="Creolive Digital" height="40" /></a>
+    </div>
+    <h1 class="auth-title">{{ 'auth.login.title' | translate }}</h1>
+    <p class="auth-subtitle">{{ 'auth.login.subtitle' | translate }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="auth-form">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'auth.login.email' | translate }}</mat-label>
+        <input matInput formControlName="email" type="email" autocomplete="email" />
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="email.errors?.['required']">Email is required</mat-error>
+        <mat-error *ngIf="email.errors?.['email']">Please enter a valid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'auth.login.password' | translate }}</mat-label>
+        <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" autocomplete="current-password" />
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="password.errors?.['required']">Password is required</mat-error>
+      </mat-form-field>
+
+      <div class="remember-forgot">
+        <mat-checkbox formControlName="rememberMe">Remember me</mat-checkbox>
+        <a routerLink="/auth/forgot-password" class="forgot-link">{{ 'auth.login.forgotPassword' | translate }}</a>
+      </div>
+
+      <button mat-flat-button color="primary" type="submit" class="submit-btn" [disabled]="isLoading">
+        <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+        <span *ngIf="!isLoading">{{ 'auth.login.submit' | translate }}</span>
+      </button>
+    </form>
+
+    <p class="auth-link">
+      {{ 'auth.login.noAccount' | translate }}
+      <a routerLink="/auth/register">{{ 'auth.login.signUp' | translate }}</a>
+    </p>
+  </div>
+</div>

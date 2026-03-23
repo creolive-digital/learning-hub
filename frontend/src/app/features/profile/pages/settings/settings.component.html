@@ -1,0 +1,37 @@
+<div>
+  <h2 class="section-title"><mat-icon>settings</mat-icon> Profile Settings</h2>
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+  <form *ngIf="!isLoading" [formGroup]="form" (ngSubmit)="onSubmit()" class="settings-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName" />
+        <mat-error *ngIf="form.get('firstName')?.errors?.['required']">Required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName" />
+      </mat-form-field>
+    </div>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Bio</mat-label>
+      <textarea matInput formControlName="bio" rows="3" maxlength="500"></textarea>
+      <mat-hint align="end">{{ form.get('bio')?.value?.length ?? 0 }}/500</mat-hint>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Avatar URL</mat-label>
+      <input matInput formControlName="avatarUrl" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Preferred Language</mat-label>
+      <mat-select formControlName="preferredLanguage">
+        <mat-option value="EN">English</mat-option>
+        <mat-option value="SI">සිංහල (Sinhala)</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-flat-button color="primary" type="submit" [disabled]="isSaving">
+      <mat-spinner *ngIf="isSaving" diameter="20"></mat-spinner>
+      <span *ngIf="!isSaving">Save Changes</span>
+    </button>
+  </form>
+</div>

@@ -1,0 +1,29 @@
+@use '../../../../shared/styles/variables' as *;
+
+.page-container { max-width: 900px; margin: 0 auto; padding: $spacing-xl $spacing-md; }
+
+.tools-grid { display: flex; flex-direction: column; gap: $spacing-md; }
+
+.tool-card {
+  cursor: pointer;
+  border-radius: $border-radius-lg !important;
+  transition: all 0.2s;
+  &:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,0,0,0.1) !important; }
+}
+
+.tool-content {
+  display: flex; align-items: center; gap: $spacing-lg; padding: $spacing-lg;
+}
+
+.tool-icon {
+  width: 56px; height: 56px; border-radius: $border-radius-md;
+  background: $color-primary-light; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  img { width: 32px; height: 32px; }
+  mat-icon { color: $color-primary; font-size: 28px; width: 28px; height: 28px; }
+}
+
+.tool-info { flex: 1; }
+h2 { font-size: $font-size-lg; font-weight: $font-weight-semibold; margin-bottom: 4px; }
+p { font-size: $font-size-sm; color: $color-text-secondary; }
+
+.arrow { color: $color-text-secondary; }

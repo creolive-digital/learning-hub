@@ -1,0 +1,25 @@
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <div class="sidebar-header">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>Admin Panel</span>
+    </div>
+    <div class="sidebar-nav">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         routerLinkActive="active"
+         class="sidebar-link">
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a routerLink="/" class="sidebar-link">
+        <mat-icon>home</mat-icon><span>Back to Site</span>
+      </a>
+    </div>
+  </nav>
+  <div class="admin-main">
+    <router-outlet></router-outlet>
+  </div>
+</div>

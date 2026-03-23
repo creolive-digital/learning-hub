@@ -1,0 +1,43 @@
+<div class="auth-layout">
+  <div class="auth-card mat-elevation-z4">
+    <div class="auth-logo">
+      <a routerLink="/"><img src="/assets/images/logo.svg" alt="Creolive Digital" height="40" /></a>
+    </div>
+
+    <div *ngIf="state === 'loading'" class="state-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Verifying your email…</p>
+    </div>
+
+    <div *ngIf="state === 'sent'" class="state-container success">
+      <div class="state-icon">
+        <mat-icon>mark_email_read</mat-icon>
+      </div>
+      <h2>Check your email</h2>
+      <p>We sent a verification link to <strong>{{ email }}</strong>. Click the link in the email to activate your account.</p>
+      <p class="hint">Didn't receive it? Check your spam folder or</p>
+      <button mat-stroked-button color="primary" (click)="resend()" [disabled]="isResending">
+        <mat-spinner *ngIf="isResending" diameter="18"></mat-spinner>
+        <span *ngIf="!isResending">Resend verification email</span>
+      </button>
+    </div>
+
+    <div *ngIf="state === 'success'" class="state-container success">
+      <div class="state-icon success-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <h2>Email verified!</h2>
+      <p>{{ message }}</p>
+      <a mat-flat-button color="primary" routerLink="/auth/login">Log in now</a>
+    </div>
+
+    <div *ngIf="state === 'error'" class="state-container error">
+      <div class="state-icon error-icon">
+        <mat-icon>error_outline</mat-icon>
+      </div>
+      <h2>Verification failed</h2>
+      <p>{{ message }}</p>
+      <a mat-stroked-button routerLink="/auth/login">Back to login</a>
+    </div>
+  </div>
+</div>

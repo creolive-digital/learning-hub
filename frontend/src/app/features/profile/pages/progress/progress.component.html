@@ -1,0 +1,15 @@
+<div>
+  <h2 class="section-title"><mat-icon>trending_up</mat-icon> Learning Progress</h2>
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+  <app-empty-state *ngIf="!isLoading && progressList.length === 0" icon="school" title="No progress yet" subtitle="Start learning to track your progress."></app-empty-state>
+  <div *ngIf="!isLoading" class="progress-list">
+    <div *ngFor="let item of progressList" class="progress-item">
+      <div class="topic-info">
+        <a [routerLink]="['/learn', item.topicSlug]" class="topic-link">{{ item.topicTitle }}</a>
+        <span class="progress-fraction">{{ item.completedLessons }} / {{ item.totalLessons }} lessons</span>
+      </div>
+      <mat-progress-bar mode="determinate" [value]="item.progressPercent" [color]="item.progressPercent === 100 ? 'accent' : 'primary'"></mat-progress-bar>
+      <span class="progress-pct">{{ item.progressPercent }}%</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development Progress — Creolive Digital</title>
+  <meta name="color-scheme" content="light" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --bg:#f0f2f5; --surface:#fff; --border:#e2e5ea; --border-lt:#f0f1f3;
+      --text-hi:#111318; --text-md:#374151; --text-lo:#6b7280; --text-dim:#9ca3af;
+      --teal:#1F3FA0;
+      --done-color:#15803d; --done-bg:#f0fdf4; --done-bd:#bbf7d0;
+      --prog-color:#b45309; --prog-bg:#fffbeb; --prog-bd:#fde68a;
+      --pend-color:#6b7280; --pend-bg:#f3f4f6; --pend-bd:#e5e7eb;
+    }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text-hi); min-height:100vh; padding:2.5rem 1.5rem; }
+    .page { max-width:1000px; margin:0 auto; }
+    .report-header { background:var(--teal); border-radius:12px; padding:1.75rem 2rem; margin-bottom:1.5rem; display:flex; align-items:flex-start; gap:1.25rem; box-shadow:0 2px 8px rgba(31,63,160,.3); color:#fff; }
+    .report-icon { width:46px; height:46px; flex-shrink:0; background:rgba(255,255,255,.15); border-radius:11px; display:flex; align-items:center; justify-content:center; }
+    .report-icon svg { width:24px; height:24px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .report-title { font-size:1.25rem; font-weight:700; }
+    .report-sub { font-size:0.82rem; color:rgba(255,255,255,.7); margin-top:0.35rem; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+    .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.3rem; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+    .stat-label { font-size:0.71rem; font-weight:700; color:var(--text-lo); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.35rem; }
+    .stat-value { font-size:1.65rem; font-weight:700; color:var(--text-hi); line-height:1; }
+    .stat-value.done { color:var(--done-color); } .stat-value.prog { color:var(--prog-color); } .stat-value.pend { color:var(--pend-color); }
+    .stat-sub { font-size:0.73rem; color:var(--text-dim); margin-top:0.25rem; }
+    .progress-wrap { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+    .progress-label { display:flex; justify-content:space-between; margin-bottom:0.6rem; font-size:0.82rem; }
+    .progress-label span:first-child { font-weight:600; color:var(--text-md); }
+    .progress-label span:last-child  { color:var(--text-lo); }
+    .progress-track { height:10px; background:var(--border); border-radius:999px; overflow:hidden; }
+    .progress-fill  { height:100%; background:var(--teal); border-radius:999px; transition:width .4s ease; }
+    .current-card { background:var(--prog-bg); border:1px solid var(--prog-bd); border-radius:12px; padding:1rem 1.3rem; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.85rem; }
+    .current-dot { width:10px; height:10px; border-radius:50%; background:var(--prog-color); flex-shrink:0; animation:pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.35)} }
+    .current-label { font-size:0.71rem; font-weight:700; color:var(--prog-color); text-transform:uppercase; letter-spacing:0.06em; }
+    .current-title { font-size:0.9rem; font-weight:600; color:var(--text-hi); margin-top:0.1rem; }
+    .current-id    { font-family:'Consolas',monospace; font-size:0.75rem; color:var(--prog-color); }
+    .filter-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem; align-items:center; }
+    .filter-label { font-size:0.75rem; color:var(--text-lo); font-weight:600; margin-right:0.25rem; }
+    .filter-btn { border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:4px 14px; font-size:0.75rem; font-weight:600; cursor:pointer; color:var(--text-lo); transition:all .15s; }
+    .filter-btn:hover { border-color:var(--teal); color:var(--teal); }
+    .filter-btn.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .epic-section { margin-bottom:1.25rem; }
+    .epic-header { background:var(--surface); border:1px solid var(--border); border-radius:10px 10px 0 0; padding:0.75rem 1.2rem; display:flex; align-items:center; justify-content:space-between; cursor:pointer; user-select:none; }
+    .epic-header:hover { background:#f5f7fa; }
+    .epic-header-left { display:flex; align-items:center; gap:0.75rem; }
+    .epic-id { font-family:'Consolas',monospace; font-size:0.72rem; font-weight:700; background:var(--teal); color:#fff; border-radius:5px; padding:2px 8px; }
+    .epic-title { font-size:0.9rem; font-weight:600; color:var(--text-hi); }
+    .epic-header-right { display:flex; align-items:center; gap:0.75rem; }
+    .epic-progress-track { width:80px; height:6px; background:var(--border); border-radius:999px; overflow:hidden; }
+    .epic-progress-fill { height:100%; background:var(--teal); border-radius:999px; }
+    .epic-progress-text { font-size:0.72rem; color:var(--text-lo); white-space:nowrap; }
+    .epic-chevron { color:var(--text-dim); font-size:0.8rem; transition:transform .2s; }
+    .epic-section.collapsed .epic-chevron { transform:rotate(-90deg); }
+    .epic-section.collapsed .epic-body { display:none; }
+    .epic-body { background:var(--surface); border:1px solid var(--border); border-top:none; border-radius:0 0 10px 10px; overflow:hidden; }
+    table { width:100%; border-collapse:collapse; }
+    tbody tr { border-bottom:1px solid var(--border-lt); transition:background .1s; }
+    tbody tr:last-child { border-bottom:none; }
+    tbody tr:hover { background:#f5f8ff; }
+    tbody tr.hidden-row { display:none; }
+    td { padding:0.6rem 1rem; vertical-align:middle; font-size:0.82rem; }
+    .td-id { font-family:'Consolas',monospace; font-size:0.74rem; color:var(--teal); font-weight:700; width:95px; white-space:nowrap; }
+    .td-title { color:var(--text-md); }
+    .td-title.status-done { color:var(--text-dim); text-decoration:line-through; }
+    .td-status { width:120px; text-align:right; }
+    .badge { display:inline-flex; align-items:center; gap:0.3rem; border-radius:999px; padding:2px 10px; font-size:0.69rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; white-space:nowrap; }
+    .badge-done        { background:var(--done-bg); color:var(--done-color); border:1px solid var(--done-bd); }
+    .badge-in-progress { background:var(--prog-bg); color:var(--prog-color); border:1px solid var(--prog-bd); }
+    .badge-pending     { background:var(--pend-bg); color:var(--pend-color); border:1px solid var(--pend-bd); }
+    .badge-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+    .badge-done .badge-dot        { background:var(--done-color); }
+    .badge-in-progress .badge-dot { background:var(--prog-color); }
+    .badge-pending .badge-dot     { background:var(--pend-color); }
+    .report-footer { margin-top:1.5rem; text-align:center; font-size:0.72rem; color:var(--text-dim); padding-bottom:1rem; }
+    @media (max-width:600px) { body{padding:1.25rem 1rem;} .td-id{display:none;} }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="report-header">
+    <div class="report-icon">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <div>
+      <div class="report-title">Development Progress — Creolive Digital Learning Hub</div>
+      <div class="report-sub">Bilingual (EN/SI) Freemium Learning Platform &nbsp;·&nbsp; Angular 17 + ASP.NET Core 8 + Azure</div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span id="progress-pct"></span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="current-card" id="current-card" style="display:none">
+    <div class="current-dot"></div>
+    <div>
+      <div class="current-label">Currently In Progress</div>
+      <div class="current-title" id="current-title"></div>
+      <div class="current-id"   id="current-id"></div>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all"         onclick="setFilter('all')">All</button>
+    <button class="filter-btn"        data-filter="pending"     onclick="setFilter('pending')">Pending</button>
+    <button class="filter-btn"        data-filter="in-progress" onclick="setFilter('in-progress')">In Progress</button>
+    <button class="filter-btn"        data-filter="done"        onclick="setFilter('done')">Done</button>
+  </div>
+  <div id="epics-container"></div>
+  <div class="report-footer">Generated by Claude Code &nbsp;·&nbsp; Creolive Digital / main &nbsp;·&nbsp; 92 user stories across 13 epics</div>
+</div>
+<script>
+setInterval(() => { location.reload(); }, 5000);
+const stories = [
+  // EPIC-001 — Project Foundation & Design System
+  { id:'US-001.1', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'Angular Project Scaffold', status:'done' },
+  { id:'US-001.2', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'ASP.NET Core API Scaffold', status:'done' },
+  { id:'US-001.3', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'Design System SCSS Implementation', status:'done' },
+  { id:'US-001.4', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'Angular Material Theme', status:'done' },
+  { id:'US-001.5', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'Shared Component Library', status:'done' },
+  { id:'US-001.6', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'CI/CD Pipeline', status:'done' },
+  { id:'US-001.7', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'Database Initialization', status:'done' },
+  { id:'US-001.8', epic:'EPIC-001', epicTitle:'Project Foundation & Design System', title:'Security Baseline', status:'done' },
+  // EPIC-002 — Authentication & Identity
+  { id:'US-002.1', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'User Registration', status:'done' },
+  { id:'US-002.2', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'Email Verification', status:'done' },
+  { id:'US-002.3', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'User Login', status:'done' },
+  { id:'US-002.4', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'JWT Token Refresh', status:'done' },
+  { id:'US-002.5', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'Logout', status:'done' },
+  { id:'US-002.6', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'Password Reset', status:'done' },
+  { id:'US-002.7', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'Angular Route Guards', status:'done' },
+  { id:'US-002.8', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'API Role Authorization', status:'done' },
+  { id:'US-002.9', epic:'EPIC-002', epicTitle:'Authentication & Identity', title:'Auth UI Design', status:'done' },
+  // EPIC-003 — Learning Topics & Lessons
+  { id:'US-003.1', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'Topics Listing Page', status:'done' },
+  { id:'US-003.2', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'Topic Detail Page', status:'done' },
+  { id:'US-003.3', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'Lesson Detail Page', status:'done' },
+  { id:'US-003.4', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'Premium Lesson Gating', status:'done' },
+  { id:'US-003.5', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'Progress Tracking', status:'done' },
+  { id:'US-003.6', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'Bilingual Content Support', status:'done' },
+  { id:'US-003.7', epic:'EPIC-003', epicTitle:'Learning Topics & Lessons', title:'SEO for Topics & Lessons', status:'done' },
+  // EPIC-004 — Blog Platform
+  { id:'US-004.1', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Blog Listing Page', status:'done' },
+  { id:'US-004.2', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Blog Post Detail', status:'done' },
+  { id:'US-004.3', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Read/Unread Tracking', status:'done' },
+  { id:'US-004.4', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Category & Tag Taxonomy', status:'done' },
+  { id:'US-004.5', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Author Attribution', status:'done' },
+  { id:'US-004.6', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Blog SEO', status:'done' },
+  { id:'US-004.7', epic:'EPIC-004', epicTitle:'Blog Platform', title:'Bilingual Blog Posts', status:'done' },
+  // EPIC-005 — Comments & Community
+  { id:'US-005.1', epic:'EPIC-005', epicTitle:'Comments & Community', title:'View Comments', status:'done' },
+  { id:'US-005.2', epic:'EPIC-005', epicTitle:'Comments & Community', title:'Submit Comment', status:'done' },
+  { id:'US-005.3', epic:'EPIC-005', epicTitle:'Comments & Community', title:'Reply to Comment', status:'done' },
+  { id:'US-005.4', epic:'EPIC-005', epicTitle:'Comments & Community', title:'Lesson Comments', status:'done' },
+  { id:'US-005.5', epic:'EPIC-005', epicTitle:'Comments & Community', title:'Comment Moderation', status:'done' },
+  { id:'US-005.6', epic:'EPIC-005', epicTitle:'Comments & Community', title:'Comment Count Display', status:'done' },
+  { id:'US-005.7', epic:'EPIC-005', epicTitle:'Comments & Community', title:'Spam Protection', status:'done' },
+  // EPIC-006 — Browser-Based Tools
+  { id:'US-006.1', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Tools Listing Page', status:'done' },
+  { id:'US-006.2', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Tool Detail Page', status:'done' },
+  { id:'US-006.3', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Safe HTML Rendering', status:'done' },
+  { id:'US-006.4', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Text Replacer Tool', status:'done' },
+  { id:'US-006.5', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Image Resizer Tool', status:'done' },
+  { id:'US-006.6', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Mind Relaxing Tool', status:'done' },
+  { id:'US-006.7', epic:'EPIC-006', epicTitle:'Browser-Based Tools', title:'Tools Homepage Highlight', status:'done' },
+  // EPIC-007 — User Profile & Dashboard
+  { id:'US-007.1', epic:'EPIC-007', epicTitle:'User Profile & Dashboard', title:'Dashboard Overview', status:'done' },
+  { id:'US-007.2', epic:'EPIC-007', epicTitle:'User Profile & Dashboard', title:'Learning Progress Detail', status:'done' },
+  { id:'US-007.3', epic:'EPIC-007', epicTitle:'User Profile & Dashboard', title:'Blog Reading History', status:'done' },
+  { id:'US-007.4', epic:'EPIC-007', epicTitle:'User Profile & Dashboard', title:'Profile Settings', status:'done' },
+  { id:'US-007.5', epic:'EPIC-007', epicTitle:'User Profile & Dashboard', title:'Subscription Status', status:'done' },
+  { id:'US-007.6', epic:'EPIC-007', epicTitle:'User Profile & Dashboard', title:'Profile Navigation', status:'done' },
+  // EPIC-008 — Admin Panel
+  { id:'US-008.1', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Admin Dashboard', status:'done' },
+  { id:'US-008.2', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Topic Management', status:'done' },
+  { id:'US-008.3', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Lesson Management', status:'done' },
+  { id:'US-008.4', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Blog Post Management', status:'done' },
+  { id:'US-008.5', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Tool Management', status:'done' },
+  { id:'US-008.6', epic:'EPIC-008', epicTitle:'Admin Panel', title:'User Management', status:'done' },
+  { id:'US-008.7', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Comment Moderation (Admin)', status:'done' },
+  { id:'US-008.8', epic:'EPIC-008', epicTitle:'Admin Panel', title:'Admin Layout', status:'done' },
+  // EPIC-009 — Subscription & Premium Access
+  { id:'US-009.1', epic:'EPIC-009', epicTitle:'Subscription & Premium Access', title:'Pricing Page', status:'done' },
+  { id:'US-009.2', epic:'EPIC-009', epicTitle:'Subscription & Premium Access', title:'Payment Checkout (Stripe)', status:'done' },
+  { id:'US-009.3', epic:'EPIC-009', epicTitle:'Subscription & Premium Access', title:'Payment Webhook & Provisioning', status:'done' },
+  { id:'US-009.4', epic:'EPIC-009', epicTitle:'Subscription & Premium Access', title:'Subscription Status Dashboard', status:'done' },
+  { id:'US-009.5', epic:'EPIC-009', epicTitle:'Subscription & Premium Access', title:'PayHere Integration (LKR)', status:'done' },
+  { id:'US-009.6', epic:'EPIC-009', epicTitle:'Subscription & Premium Access', title:'Admin Subscription Management', status:'done' },
+  // EPIC-010 — Contributor Workflow
+  { id:'US-010.1', epic:'EPIC-010', epicTitle:'Contributor Workflow', title:'Apply as Contributor', status:'done' },
+  { id:'US-010.2', epic:'EPIC-010', epicTitle:'Contributor Workflow', title:'Admin Reviews Applications', status:'done' },
+  { id:'US-010.3', epic:'EPIC-010', epicTitle:'Contributor Workflow', title:'Contributor Submits Post', status:'done' },
+  { id:'US-010.4', epic:'EPIC-010', epicTitle:'Contributor Workflow', title:'Admin Reviews & Publishes Submission', status:'done' },
+  { id:'US-010.5', epic:'EPIC-010', epicTitle:'Contributor Workflow', title:'Contributor Dashboard', status:'done' },
+  { id:'US-010.6', epic:'EPIC-010', epicTitle:'Contributor Workflow', title:'Promote Contributor to Editor', status:'done' },
+  // EPIC-011 — Bilingual Support (EN/SI)
+  { id:'US-011.1', epic:'EPIC-011', epicTitle:'Bilingual Support (EN/SI)', title:'Language Toggle in Navbar', status:'done' },
+  { id:'US-011.2', epic:'EPIC-011', epicTitle:'Bilingual Support (EN/SI)', title:'UI Translations (ngx-translate)', status:'done' },
+  { id:'US-011.3', epic:'EPIC-011', epicTitle:'Bilingual Support (EN/SI)', title:'Sinhala Font Rendering', status:'done' },
+  { id:'US-011.4', epic:'EPIC-011', epicTitle:'Bilingual Support (EN/SI)', title:'Content Language Filtering', status:'done' },
+  { id:'US-011.5', epic:'EPIC-011', epicTitle:'Bilingual Support (EN/SI)', title:'Admin Content Language Assignment', status:'done' },
+  // EPIC-012 — SEO & Performance
+  { id:'US-012.1', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'Angular Universal (SSR)', status:'done' },
+  { id:'US-012.2', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'Dynamic Meta Tags', status:'done' },
+  { id:'US-012.3', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'Sitemap Generation', status:'done' },
+  { id:'US-012.4', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'robots.txt', status:'done' },
+  { id:'US-012.5', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'Redis Caching Strategy', status:'done' },
+  { id:'US-012.6', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'Image Optimization', status:'done' },
+  { id:'US-012.7', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'Angular Lazy Loading & Bundle Optimization', status:'done' },
+  { id:'US-012.8', epic:'EPIC-012', epicTitle:'SEO & Performance', title:'HTTP Caching Headers', status:'done' },
+  // EPIC-013 — DevOps & Deployment
+  { id:'US-013.1', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'Local Development Environment', status:'done' },
+  { id:'US-013.2', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'CI Pipeline (GitHub Actions)', status:'done' },
+  { id:'US-013.3', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'CD Pipeline — Staging Deployment', status:'done' },
+  { id:'US-013.4', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'CD Pipeline — Production Deployment', status:'done' },
+  { id:'US-013.5', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'Azure Infrastructure Provisioning', status:'done' },
+  { id:'US-013.6', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'Application Monitoring (App Insights)', status:'done' },
+  { id:'US-013.7', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'Uptime Monitoring', status:'done' },
+  { id:'US-013.8', epic:'EPIC-013', epicTitle:'DevOps & Deployment', title:'Database Backup Strategy', status:'done' },
+];
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+let currentFilter = 'all';
+function statusBadge(s) {
+  if (s==='done')        return `<span class="badge badge-done"><span class="badge-dot"></span>Done</span>`;
+  if (s==='in-progress') return `<span class="badge badge-in-progress"><span class="badge-dot"></span>In Progress</span>`;
+  return `<span class="badge badge-pending"><span class="badge-dot"></span>Pending</span>`;
+}
+function render() {
+  const total=stories.length, done=stories.filter(s=>s.status==='done').length,
+        inProg=stories.filter(s=>s.status==='in-progress').length,
+        pending=stories.filter(s=>s.status==='pending').length,
+        pct=Math.round((done/total)*100)||0;
+  document.getElementById('stats').innerHTML=[
+    {label:'Total Stories',value:total,  sub:'across all epics',   cls:''},
+    {label:'Done',         value:done,   sub:'stories completed',   cls:'done'},
+    {label:'In Progress',  value:inProg, sub:'currently active',    cls:'prog'},
+    {label:'Pending',      value:pending,sub:'not yet started',     cls:'pend'},
+    {label:'% Complete',   value:pct+'%',sub:`${done} of ${total}`, cls:pct===100?'done':''},
+  ].map(s=>`<div class="stat-card"><div class="stat-label">${s.label}</div><div class="stat-value ${s.cls}">${s.value}</div><div class="stat-sub">${s.sub}</div></div>`).join('');
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-pct').textContent=`${done} of ${total} stories complete`;
+  const active=stories.find(s=>s.status==='in-progress');
+  const cc=document.getElementById('current-card');
+  if(active){cc.style.display='flex';document.getElementById('current-title').textContent=active.title;document.getElementById('current-id').textContent=`${active.id} · ${active.epicTitle}`;}
+  else{cc.style.display='none';}
+  const epics=[...new Map(stories.map(s=>[s.epic,{id:s.epic,title:s.epicTitle}])).values()];
+  const container=document.getElementById('epics-container');container.innerHTML='';
+  epics.forEach(epic=>{
+    const es=stories.filter(s=>s.epic===epic.id),ed=es.filter(s=>s.status==='done').length,ep=Math.round((ed/es.length)*100);
+    const filtered=currentFilter==='all'?es:es.filter(s=>s.status===currentFilter);
+    if(!filtered.length)return;
+    container.innerHTML+=`<div class="epic-section" id="epic-${epic.id}"><div class="epic-header" onclick="toggleEpic('${epic.id}')"><div class="epic-header-left"><span class="epic-id">${epic.id}</span><span class="epic-title">${epic.title}</span></div><div class="epic-header-right"><div class="epic-progress-track"><div class="epic-progress-fill" style="width:${ep}%"></div></div><span class="epic-progress-text">${ed}/${es.length}</span><span class="epic-chevron">▾</span></div></div><div class="epic-body"><table><tbody>${
+      es.map(s=>`<tr class="${currentFilter!=='all'&&s.status!==currentFilter?'hidden-row':''}" data-status="${s.status}"><td class="td-id">${s.id}</td><td class="td-title${s.status==='done'?' status-done':''}">${s.title}</td><td class="td-status">${statusBadge(s.status)}</td></tr>`).join('')
+    }</tbody></table></div></div>`;
+  });
+}
+function toggleEpic(id){document.getElementById('epic-'+id).classList.toggle('collapsed');}
+function setFilter(f){currentFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));render();}
+render();
+</script>
+</body>
+</html>

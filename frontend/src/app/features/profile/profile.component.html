@@ -1,0 +1,14 @@
+<div class="profile-layout">
+  <nav class="profile-nav">
+    <a *ngFor="let item of navItems"
+       [routerLink]="item.path"
+       routerLinkActive="active"
+       class="nav-item">
+      <mat-icon>{{ item.icon }}</mat-icon>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+  <div class="profile-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

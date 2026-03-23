@@ -1,0 +1,5 @@
+// Creolive Digital — Design System: Master Export
+// Import this in component SCSS files: @use '@shared/styles' as *;
+@forward 'variables';
+@forward 'mixins';
+@forward 'component-tokens';

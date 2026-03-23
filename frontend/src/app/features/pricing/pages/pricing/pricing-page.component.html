@@ -1,0 +1,96 @@
+<div class="pricing-page">
+  <div class="pricing-hero">
+    <h1>Simple, Transparent Pricing</h1>
+    <p class="hero-sub">Upgrade to Premium and unlock every lesson on Creolive Digital.</p>
+  </div>
+
+  <div class="pricing-container">
+    <!-- Free plan -->
+    <div class="plan-card free-card">
+      <div class="plan-header">
+        <span class="plan-badge">Free</span>
+        <h2 class="plan-name">Free Forever</h2>
+        <div class="plan-price">
+          <span class="price-amount">$0</span>
+          <span class="price-period">/ always</span>
+        </div>
+        <p class="plan-desc">Start learning with no commitment</p>
+      </div>
+      <ul class="feature-list">
+        <li *ngFor="let f of freePlanFeatures">
+          <mat-icon class="check-icon">check_circle</mat-icon>
+          <span>{{ f }}</span>
+        </li>
+      </ul>
+      <div class="plan-cta">
+        <button mat-stroked-button class="cta-free" routerLink="/auth/register">
+          Get Started Free
+        </button>
+      </div>
+    </div>
+
+    <!-- Premium plans from API -->
+    <ng-container *ngIf="isLoading">
+      <div class="plan-card skeleton-card" *ngFor="let i of [1,2]">
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line narrow"></div>
+        <div class="skeleton-line mid"></div>
+      </div>
+    </ng-container>
+
+    <div class="plan-card premium-card"
+         *ngFor="let plan of plans"
+         [class.popular]="plan.isPopular">
+      <div class="popular-badge" *ngIf="plan.isPopular">Most Popular</div>
+      <div class="plan-header">
+        <span class="plan-badge premium">Premium</span>
+        <h2 class="plan-name">{{ plan.name }}</h2>
+        <div class="plan-price">
+          <span class="price-amount">${{ plan.priceUsd }}</span>
+          <span class="price-period">/ {{ plan.billingPeriod }}</span>
+        </div>
+        <p class="plan-price-lkr">≈ LKR {{ plan.priceLkr | number }}</p>
+        <p class="plan-desc">{{ plan.description }}</p>
+      </div>
+      <ul class="feature-list">
+        <li *ngFor="let f of plan.features">
+          <mat-icon class="check-icon premium">check_circle</mat-icon>
+          <span>{{ f }}</span>
+        </li>
+      </ul>
+      <div class="plan-cta">
+        <button mat-raised-button color="primary"
+                class="cta-stripe"
+                [disabled]="isProcessing || isPremium"
+                (click)="subscribe(plan)">
+          <mat-icon *ngIf="isProcessing">hourglass_empty</mat-icon>
+          {{ isPremium ? 'Already Subscribed' : 'Subscribe with Stripe' }}
+        </button>
+        <button mat-stroked-button
+                class="cta-payhere"
+                [disabled]="isProcessing || isPremium"
+                (click)="subscribePayHere(plan)">
+          Pay with PayHere (LKR)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ / trust section -->
+  <div class="pricing-footer">
+    <div class="trust-items">
+      <div class="trust-item">
+        <mat-icon>lock</mat-icon>
+        <span>Secure payments via Stripe & PayHere</span>
+      </div>
+      <div class="trust-item">
+        <mat-icon>cancel</mat-icon>
+        <span>Cancel anytime</span>
+      </div>
+      <div class="trust-item">
+        <mat-icon>support_agent</mat-icon>
+        <span>Priority support for premium members</span>
+      </div>
+    </div>
+  </div>
+</div>

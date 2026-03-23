@@ -1,0 +1,82 @@
+<div class="comments-section">
+  <h3 class="comments-title">
+    <mat-icon>chat_bubble_outline</mat-icon>
+    Comments ({{ comments.length }})
+  </h3>
+
+  <!-- Comment Form -->
+  <div *ngIf="isLoggedIn" class="comment-form-wrap">
+    <form [formGroup]="commentForm" (ngSubmit)="submitComment()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Write a comment...</mat-label>
+        <textarea matInput formControlName="content" rows="3" maxlength="2000"></textarea>
+        <!-- Honeypot -->
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" />
+        <mat-error *ngIf="commentForm.get('content')?.errors?.['required']">Comment is required</mat-error>
+        <mat-error *ngIf="commentForm.get('content')?.errors?.['maxlength']">Max 2000 characters</mat-error>
+      </mat-form-field>
+      <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting || commentForm.invalid">
+        <mat-spinner *ngIf="isSubmitting" diameter="18"></mat-spinner>
+        <span *ngIf="!isSubmitting">Post Comment</span>
+      </button>
+    </form>
+  </div>
+  <div *ngIf="!isLoggedIn" class="login-prompt">
+    <a routerLink="/auth/login">Log in</a> to leave a comment.
+  </div>
+
+  <!-- Comments List -->
+  <app-loading-spinner *ngIf="isLoading"></app-loading-spinner>
+
+  <div *ngIf="!isLoading" class="comments-list">
+    <app-empty-state *ngIf="comments.length === 0" icon="chat_bubble_outline"
+      title="No comments yet" subtitle="Be the first to comment!"></app-empty-state>
+
+    <div *ngFor="let comment of comments" class="comment-item">
+      <div class="comment-avatar" [style.backgroundImage]="comment.authorAvatarUrl ? 'url(' + comment.authorAvatarUrl + ')' : 'none'">
+        <mat-icon *ngIf="!comment.authorAvatarUrl">person</mat-icon>
+      </div>
+      <div class="comment-body">
+        <div class="comment-header">
+          <span class="comment-author">{{ comment.authorName }}</span>
+          <span class="comment-date">{{ comment.createdAt | date:'mediumDate' }}</span>
+          <span class="edited-badge" *ngIf="comment.isEdited">(edited)</span>
+        </div>
+        <p class="comment-content">{{ comment.content }}</p>
+        <button mat-button class="reply-btn" *ngIf="isLoggedIn" (click)="toggleReply(comment.id)">
+          <mat-icon>reply</mat-icon> Reply
+        </button>
+
+        <!-- Reply Form -->
+        <div *ngIf="replyingTo === comment.id" class="reply-form">
+          <form [formGroup]="replyForm" (ngSubmit)="submitReply(comment.id)">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Write a reply...</mat-label>
+              <textarea matInput formControlName="content" rows="2"></textarea>
+            </mat-form-field>
+            <div class="reply-actions">
+              <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">Reply</button>
+              <button mat-button type="button" (click)="replyingTo = null">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Replies -->
+        <div *ngIf="comment.replies.length > 0" class="replies-list">
+          <div *ngFor="let reply of comment.replies" class="reply-item">
+            <div class="comment-avatar small" [style.backgroundImage]="reply.authorAvatarUrl ? 'url(' + reply.authorAvatarUrl + ')' : 'none'">
+              <mat-icon *ngIf="!reply.authorAvatarUrl">person</mat-icon>
+            </div>
+            <div class="comment-body">
+              <div class="comment-header">
+                <span class="comment-author">{{ reply.authorName }}</span>
+                <span class="comment-date">{{ reply.createdAt | date:'mediumDate' }}</span>
+              </div>
+              <p class="comment-content">{{ reply.content }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
